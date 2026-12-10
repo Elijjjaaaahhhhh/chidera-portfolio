@@ -55,9 +55,23 @@
   </div>
 
   <figure class="hero-fig reveal" aria-labelledby="fig0cap">
-    <figcaption id="fig0cap" class="figlabel"><b>Fig. 0</b> Nigeria economic stress index, monthly, Dec 2016 to Dec 2026 <span class="tag">Live project</span></figcaption>
+    <figcaption id="fig0cap" class="figlabel"><b>Fig. 0</b> Nigeria economic stress index, monthly, Dec 2016 to now <span class="tag">Live project</span></figcaption>
     <div class="chart" id="stress-chart" role="img" aria-label="Line chart of Nigeria's economic stress index from 2016 to 2026. It peaked at 79.4 in November 2024 and reads 49.47 in December 2026."></div>
-    <p class="fignote"><em>A pipeline I wrote refreshes this every Monday.</em> Hover or drag across it to read any month.</p>
+    <p class="fignote">Hover or drag across the chart to read any month. The line reloads from the repo each time the page opens.</p>
+    <div class="reading">
+      <div>
+        <p class="r-label">What it measures</p>
+        <p>One 0 to 100 score for how much pressure Nigeria's economy is under. It weighs six indicators: the naira exchange rate and inflation (25% each), oil price (20%), reserves (15%), the policy rate (10%) and remittances (5%). Under 34 is green, over 66 is red.</p>
+      </div>
+      <div>
+        <p class="r-label">Since I built it</p>
+        <p>I shipped the pipeline on 12 March 2026, when the first reading was <b>51.73</b>, amber. GitHub Actions has refreshed it every Monday since. The latest reading, <span data-live="month">December 2026</span>, is <b data-live="score">49.47</b>.</p>
+      </div>
+      <div>
+        <p class="r-label">How I read it</p>
+        <p>The headline barely moved. The mix did. Since March, inflation and the policy rate have eased while oil and reserves added pressure, and the naira alone still carries <b data-live="fxshare">42%</b> of the score. A single number hides that, so Fig. 2 shows the parts.</p>
+      </div>
+    </div>
   </figure>
 </section>
 
@@ -100,15 +114,12 @@
         <a class="repo" href="https://github.com/Elijjjaaaahhhhh/supplyguard" target="_blank" rel="noopener">Read the code and the write-up <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <div class="shots">
+    <div class="shots two">
         <button class="shot" data-full="assets/outlook-history-forecast.png" data-cap="SupplyGuard: observed history, next-day forecast and its lineage">
           <img src="assets/outlook-history-forecast.png" alt="Power BI page with sales history and a dated forecast" loading="lazy"><span>History and forecast</span>
         </button>
         <button class="shot" data-full="assets/outlook-risk-action.png" data-cap="SupplyGuard: inventory risk, the feasible order, and the funded action">
           <img src="assets/outlook-risk-action.png" alt="Power BI page showing inventory risk and a funded reorder decision" loading="lazy"><span>Risk to action</span>
-        </button>
-        <button class="shot" data-full="assets/forecast-lineage.png" data-cap="SupplyGuard: forecast lineage, from model version to the number on the page">
-          <img src="assets/forecast-lineage.png" alt="Power BI page tracing forecast lineage" loading="lazy"><span>Forecast lineage</span>
         </button>
       </div>
   </article>
@@ -128,8 +139,8 @@
       </ul>
     </header>
     <figure class="fig">
-        <figcaption class="figlabel"><b>Fig. 2</b> What makes up the December 2026 reading of <b class="accent" id="stress-now">49.47</b> (index points by indicator)</figcaption>
-        <div class="chart" id="contrib-chart" role="img" aria-label="Stacked bar of the December 2026 stress score. Exchange rate contributes 20.76 points, inflation 8.64, policy rate 8.10, oil price 6.31, reserves 5.66 and remittances 0."></div>
+        <figcaption class="figlabel"><b>Fig. 2</b> What makes up the <span data-live="month">December 2026</span> score of <span class="accent" data-live="score">49.47</span>: points per indicator, with March 2026 marked</figcaption>
+        <div class="chart" id="contrib-chart" role="img" aria-label="Bar chart of each indicator's points in the latest stress score, with March 2026 marked. Exchange rate is the largest at about 21 points."></div>
       </figure>
     <div class="case-cols">
       <div class="prose">
@@ -318,8 +329,6 @@
       <li><span class="ci">IBM · Coursera</span><span class="cn"><a href="https://www.coursera.org/account/accomplishments/specialization/Q2MIU3W6KKH5" target="_blank" rel="noopener">Business Intelligence (BI) Analyst Professional Certificate ↗</a></span><span class="cy">Jan 2026</span></li>
       <li><span class="ci">Microsoft · Coursera</span><span class="cn"><a href="https://www.coursera.org/account/accomplishments/specialization/8Y9PIALCR76Z" target="_blank" rel="noopener">Power BI Data Analyst Professional Certificate ↗</a></span><span class="cy">Mar 2026</span></li>
       <li><span class="ci">DataCamp</span><span class="cn"><a href="https://www.datacamp.com/certificate/DAA0015991904475" target="_blank" rel="noopener">Data Analyst Associate ↗</a></span><span class="cy">Feb 2026</span></li>
-      <li><span class="ci">KPMG · Forage</span><span class="cn">U.S. Advisory Job Simulation</span></li>
-      <li><span class="ci">Udemy</span><span class="cn">Excel for Analytics</span></li>
     </ul>
   </div>
 </section>
@@ -335,7 +344,7 @@
   <ul class="elsewhere">
     <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li>
     <li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li>
-    <li><a href="assets/chidera-ibeh-cv.pdf" download>CV (PDF) ↓</a></li>
+    <li><a href="assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
   </ul>
 </section>
 </main>

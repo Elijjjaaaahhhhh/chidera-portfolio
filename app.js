@@ -129,42 +129,36 @@ function drawMAE() {
   }
 }
 
-/* ---------- Fig 2: contribution bar ---------- */
+/* ---------- Fig 2: points per indicator, latest vs March 2026 ---------- */
 function drawContrib() {
   const box = $('#contrib-chart'); if (!box) return;
-  box.style.height = box.clientWidth < 520 ? '172px' : '';
+  const rows = D.contrib.map(([n, v]) => [n, v, (D.contribBase.find(b => b[0] === n) || [n, null])[1]]).sort((a, b) => b[1] - a[1]);
+  const rowH = 38;
+  box.style.height = (rows.length * rowH + 62) + 'px';
   const {svg, w, h} = svgFor(box);
-  const rows = D.contrib;
-  const m = {l: 2, r: 2, t: 26};
-  const iw = w - m.l - m.r;
-  const x = v => m.l + v / 100 * iw;
-  const barH = 34;
-  const shades = [C.signal, C.ink, C.ink2, C.teal, C.ink3, C.rule];
-  // scale
-  const ax = el('g', {class:'ax'}, svg);
-  el('rect', {x:m.l, y:m.t, width:iw, height:barH, fill:C.paper2}, ax);
-  [0,33,66,100].forEach(v => { el('line', {x1:x(v), x2:x(v), y1:m.t-6, y2:m.t+barH+6, stroke:C.ink3, 'stroke-dasharray':'2 2'}, ax); txt(ax, x(v), m.t-10, v, {'text-anchor': v===0?'start':v===100?'end':'middle'}); });
-  let acc = 0;
   const narrow = w < 520;
-  rows.forEach(([name, v], i) => {
-    if (v <= 0) return;
-    const g = el('g', {class:'fade', style:`transition-delay:${.2 + i*.15}s`}, svg);
-    el('rect', {x:x(acc), y:m.t, width:Math.max(0, x(acc+v)-x(acc)-1), height:barH, fill:shades[i]}, g);
-    if (x(acc+v) - x(acc) > 44) txt(g, x(acc) + 7, m.t + barH/2 + 4, v.toFixed(1), {fill:'#FFFFFF', 'font-size':11, 'font-weight':500});
-    if (narrow) {
-      // legend rows on small screens
-      const ly = m.t + barH + 24 + i * 17;
-      el('rect', {x:m.l, y:ly-9, width:10, height:10, fill:shades[i]}, g);
-      txt(g, m.l + 16, ly, `${name}  ${v.toFixed(2)}`, {fill: i===0 ? C.signal : C.ink2, 'font-size':11});
-    } else {
-      const ly = m.t + barH + 22 + (i % 2) * 18;
-      el('line', {x1:x(acc + v/2), x2:x(acc + v/2), y1:m.t+barH, y2:ly-11, stroke:C.ink3, 'stroke-width':.8}, g);
-      txt(g, x(acc + v/2), ly, name, {'text-anchor': i === 0 ? 'middle' : 'start', fill: i===0 ? C.signal : C.ink2, 'font-size':11});
+  const m = {l: narrow ? 98 : 140, r: narrow ? 64 : 120, t: 8, b: 48};
+  const iw = w - m.l - m.r;
+  const max = 25;
+  const x = v => m.l + v / max * iw;
+  const ax = el('g', {class:'ax'}, svg);
+  (narrow ? [0, 10, 20] : [0, 5, 10, 15, 20, 25]).forEach(v => { el('line', {x1:x(v), x2:x(v), y1:m.t, y2:h-m.b+4, 'stroke-dasharray': v ? '2 4' : ''}, ax); txt(ax, x(v), h-m.b+20, v, {'text-anchor':'middle'}); });
+  rows.forEach(([name, v, base], i) => {
+    const cy = m.t + i * rowH + rowH / 2;
+    const top = i === 0;
+    const g = el('g', {class:'fade', style:`transition-delay:${.15 + i*.12}s`}, svg);
+    txt(g, m.l - 12, cy + 4, name, {'text-anchor':'end', fill: top ? C.signal : C.ink, 'font-size':12, 'font-weight': top ? 600 : 400});
+    el('rect', {x:m.l, y:cy-9, width:Math.max(1, x(v)-m.l), height:18, fill: top ? C.signal : C.ink, opacity: top ? 1 : .82}, g);
+    if (base != null) el('line', {x1:x(base), x2:x(base), y1:cy-13, y2:cy+13, stroke:C.ink, 'stroke-width':2, 'stroke-dasharray':'3 2'}, g);
+    txt(g, x(Math.max(v, base || 0)) + 10, cy + 4, v.toFixed(2), {fill: C.ink, 'font-size':12, 'font-weight':500});
+    if (base != null && !narrow) {
+      const d = v - base, sign = d > 0 ? '+' : d < 0 ? '−' : '±';
+      txt(g, w - 4, cy + 4, `${sign}${Math.abs(d).toFixed(2)} since Mar`, {'text-anchor':'end', fill: d > 0.05 ? C.red : d < -0.05 ? C.green : C.ink3, 'font-size':11});
     }
-    acc += v;
   });
-  const g = el('g', {class:'fade', style:'transition-delay:1.2s'}, svg);
-  txt(g, x(acc) + 8, m.t + barH/2 + 5, `= ${acc.toFixed(2)}`, {class:'lbl-strong', 'font-size':13});
+  const lg = el('g', {class:'fade', style:'transition-delay:1s'}, svg);
+  el('line', {x1:m.l, x2:m.l+14, y1:h-6, y2:h-6, stroke:C.ink, 'stroke-width':2, 'stroke-dasharray':'3 2'}, lg);
+  txt(lg, m.l + 20, h - 2, 'March 2026 level', {'font-size':11});
 }
 
 /* ---------- Fig 3a: monthly revenue ---------- */
@@ -242,9 +236,8 @@ function drawTimeline() {
       el('path', {d:`M${x(r.b)},${cy-9} l9,9 l-9,9 z`, fill:C.signal}, g);
     }
     const label = narrow ? r.short : r.name;
-    const lx = r.a < T(2025,6) ? Math.max(x(r.a), m.l) : x(r.a);
-    const anchorEnd = lx > w * .6;
-    txt(g, anchorEnd ? Math.min(x(r.b) + (r.now ? 10 : 0), w - m.r) : lx, cy - 13, label, {'text-anchor': anchorEnd ? 'end' : 'start', fill:i===3?C.signal:C.ink, 'font-size':11.5, 'font-weight':500});
+    if (r.now) txt(g, x(r.a) - 8, cy + 4, label, {'text-anchor':'end', fill:C.signal, 'font-size':12, 'font-weight':600});
+    else txt(g, Math.max(x(r.a), m.l), cy - 13, label, {'text-anchor':'start', fill:C.ink, 'font-size':12, 'font-weight':500});
   });
   // today
   const g = el('g', {class:'fade', style:'transition-delay:1.2s'}, svg);
@@ -273,6 +266,33 @@ const drawers = {'stress-chart':drawStress, 'mae-chart':drawMAE, 'contrib-chart'
 function drawAll() { for (const id in drawers) { drawers[id](); const b = document.getElementById(id); if (b && b.classList.contains('in')) { b.querySelectorAll('.draw').forEach(()=>{}); if (id === 'rev-chart') growBars(b); } } }
 buildWaffle();
 drawAll();
+
+/* ---------- live refresh from the macro tracker repo ---------- */
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function setLive() {
+  const last = D.stress[D.stress.length - 1];
+  const total = D.contrib.reduce((a, c) => a + c[1], 0);
+  const fx = (D.contrib.find(c => c[0] === 'Exchange rate') || [0, 0])[1];
+  const vals = {month: `${MONTHS_LONG[+last[0].slice(5,7) - 1]} ${last[0].slice(0,4)}`, score: last[1].toFixed(2), fxshare: Math.round(fx / total * 100) + '%'};
+  $$('[data-live]').forEach(n => { const v = vals[n.dataset.live]; if (v) n.textContent = v; });
+}
+setLive();
+fetch('https://raw.githubusercontent.com/Elijjjaaaahhhhh/nigeria-macro-tracker/main/data/processed/stress_index.csv', {cache:'no-store'})
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(csv => {
+    const lines = csv.trim().split(/\r?\n/), head = lines[0].split(',');
+    const col = k => head.findIndex(h => h.startsWith(k));
+    const iD = col('date'), iS = col('stress_score');
+    const names = [['Exchange rate','contrib_NGN'],['Inflation','contrib_Inflation'],['Policy rate','contrib_Monetary'],['Oil price','contrib_Brent'],['Reserves','contrib_External'],['Remittances','contrib_Remittance']];
+    const rows = lines.slice(1).map(l => l.split(',')).filter(c => c[iS] !== '' && !isNaN(+c[iS]) && c[iD] >= '2016-12');
+    if (rows.length < 24) return;
+    D.stress = rows.map(c => [c[iD].slice(0,7), +c[iS]]);
+    const lastRow = rows[rows.length - 1];
+    D.contrib = names.map(([n, k]) => [n, +lastRow[col(k)] || 0]);
+    setLive();
+    ['stress-chart','contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b.classList.contains('in')) b.querySelectorAll('.draw').forEach(p => { p.style.transition = 'none'; p.style.strokeDashoffset = 0; }); });
+  })
+  .catch(() => {});
 
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (!en.isIntersecting) return;
