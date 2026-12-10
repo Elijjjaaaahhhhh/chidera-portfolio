@@ -277,14 +277,14 @@ section{scroll-margin-top:70px}
 .cert-block{margin-top:72px;border-top:1px solid var(--ink);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
 .sub-h{grid-column:1/-1;font-size:clamp(28px,2.8vw,38px)}
 .cert-issuer{margin:0 0 10px}
-.cert-ms ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cert-ms ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:10px}
 .cert-ms li{border:1px solid var(--ink);background:var(--card);padding:14px 14px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;transition:transform .2s, box-shadow .2s;border-radius:3px}
 .cert-ms li:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
 .cert-ms .code{font-weight:800;font-size:24px;font-variation-settings:"wdth" 85;color:var(--teal)}
 .cert-ms .cyear{font-family:var(--mono);font-size:12px;color:var(--ink-3);align-self:center}
 .cert-ms .cname{grid-column:1/-1;font-size:15px;color:var(--ink-2);line-height:1.35}
 .cert-list{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--rule)}
-.cert-list li{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.cert-list li{display:grid;grid-template-columns:10em 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .cert-list .ci{font-size:14px;color:var(--ink-3);font-weight:500}
 .cert-list .cn{font-size:17px;color:var(--ink)}
 .cert-list a{text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -309,3 +309,5 @@ section{scroll-margin-top:70px}
 .btn,.repo,.mail,.mnav,.shot span,.cert-list .cn,.facts span{font-family:var(--body)}
 .figlabel .accent{color:var(--signal)}
 h1,h2,h3,.facts b,.t-big,.cert-ms .code,.waffle-note b,.mark,.steps h3{font-family:var(--display)}
+.cert-list .cy{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.cert-list li:not(:has(.cy))::after{content:""}
