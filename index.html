@@ -24,7 +24,7 @@
     <li><a href="#work" data-nav="work"><span>01</span><b>Work</b></a></li>
     <li><a href="#credpal" data-nav="credpal"><span>02</span><b>CredPal</b></a></li>
     <li><a href="#method" data-nav="method"><span>03</span><b>Method</b></a></li>
-    <li><a href="#path" data-nav="path"><span>04</span><b>Path</b></a></li>
+    <li><a href="#path" data-nav="path"><span>04</span><b>About</b></a></li>
     <li><a href="#contact" data-nav="contact"><span>05</span><b>Contact</b></a></li>
   </ol>
   <div class="axis-fill" aria-hidden="true"></div>
@@ -32,6 +32,9 @@
 
 <header class="topbar">
   <a class="mark" href="#top" aria-label="Back to top">ci<i>.</i></a>
+  <nav class="mnav" aria-label="Sections">
+    <a href="#work">Work</a><a href="#credpal">CredPal</a><a href="#path">About</a><a href="#contact">Contact</a>
+  </nav>
   <div class="topbar-right">
     <span class="status"><i></i>BI Analyst at CredPal · Lagos</span>
     <a class="pill" href="assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
@@ -67,29 +70,37 @@
 
   <!-- SupplyGuard -->
   <article class="case" id="supplyguard">
-    <div class="case-meta">
-      <p class="case-type">Forecasting · Data engineering · Power BI</p>
-      <h3>SupplyGuard</h3>
-      <p class="case-line">A forecast is only useful if it changes what gets ordered.</p>
+    <header class="case-head">
+      <div class="case-title">
+        <p class="case-type">Forecasting · Data engineering · Power BI</p>
+        <h3>SupplyGuard</h3>
+        <p class="case-line">A forecast is only useful if it changes what gets ordered.</p>
+      </div>
       <ul class="facts">
         <li><b>4.5M</b><span>retail rows in a PostgreSQL warehouse</span></li>
         <li><b>350K</b><span>held-out rows the model never saw</span></li>
         <li><b>8</b><span>page Power BI control tower</span></li>
       </ul>
-    </div>
-    <div class="case-body">
-      <figure class="fig">
+    </header>
+    <figure class="fig">
         <figcaption class="figlabel"><b>Fig. 1</b> Next-day forecast error on the holdout set (MAE, lower is better)</figcaption>
         <div class="chart" id="mae-chart" role="img" aria-label="Dot plot of mean absolute error. Previous day 0.5041, same weekday 0.4991, seven-day rolling mean 0.4129, SupplyGuard model 0.3815, which is 7.6 percent lower than the rolling baseline."></div>
       </figure>
+    <div class="case-cols">
       <div class="prose">
         <p>Planners don't buy forecasts, they buy stock. So SupplyGuard carries a demand prediction all the way through to an order: what's on hand, lead times, supplier reliability, minimum order quantities, and a budget that can't fund everything at once.</p>
         <p>Underneath is a layered warehouse (raw, staging, core, feature, mart) loaded from 4.5 million real retail rows. The gradient-boosting model was tested strictly forward in time, and I dropped the weather features when they made validation worse.</p>
       </div>
-      <ol class="pipe" aria-label="SupplyGuard pipeline">
+      <aside class="case-side">
+        <p class="side-label">How it's built</p>
+        <ol class="pipe" aria-label="SupplyGuard pipeline">
         <li>Parquet files</li><li>Raw</li><li>Staging</li><li>Core</li><li>Features</li><li>Forecast</li><li>Order logic</li><li>Power BI</li>
       </ol>
-      <div class="shots">
+        <p class="honest">Demand data is real (FreshRetailNet-50K). Stock, supplier and budget inputs are simulated for 1,000 store-product series, so the orders are a working prototype, not claimed savings.</p>
+        <a class="repo" href="https://github.com/Elijjjaaaahhhhh/supplyguard" target="_blank" rel="noopener">Read the code and the write-up <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+    <div class="shots">
         <button class="shot" data-full="assets/outlook-history-forecast.png" data-cap="SupplyGuard: observed history, next-day forecast and its lineage">
           <img src="assets/outlook-history-forecast.png" alt="Power BI page with sales history and a dated forecast" loading="lazy"><span>History and forecast</span>
         </button>
@@ -100,57 +111,61 @@
           <img src="assets/forecast-lineage.png" alt="Power BI page tracing forecast lineage" loading="lazy"><span>Forecast lineage</span>
         </button>
       </div>
-      <p class="honest">Demand data is real (FreshRetailNet-50K). Stock, supplier and budget inputs are simulated for 1,000 store-product series, so the orders are a working prototype, not claimed savings.</p>
-      <a class="repo" href="https://github.com/Elijjjaaaahhhhh/supplyguard" target="_blank" rel="noopener">Read the code and the write-up <span aria-hidden="true">↗</span></a>
-    </div>
   </article>
 
   <!-- Macro tracker -->
   <article class="case" id="macro">
-    <div class="case-meta">
-      <p class="case-type">Automation · Microsoft Fabric · Power BI</p>
-      <h3>Nigeria Macro Tracker</h3>
-      <p class="case-line">Six signals that never agree, folded into one number you can watch.</p>
+    <header class="case-head">
+      <div class="case-title">
+        <p class="case-type">Automation · Microsoft Fabric · Power BI</p>
+        <h3>Nigeria Macro Tracker</h3>
+        <p class="case-line">Six signals that never agree, folded into one number you can watch.</p>
+      </div>
       <ul class="facts">
         <li><b>7</b><span>indicators from CBN, World Bank and market data</span></li>
         <li><b>Weekly</b><span>GitHub Actions refresh, every Monday</span></li>
         <li><b>0 to 100</b><span>stress index with three bands</span></li>
       </ul>
-    </div>
-    <div class="case-body">
-      <figure class="fig">
+    </header>
+    <figure class="fig">
         <figcaption class="figlabel"><b>Fig. 2</b> What makes up the December 2026 reading of <b class="accent" id="stress-now">49.47</b> (index points by indicator)</figcaption>
         <div class="chart" id="contrib-chart" role="img" aria-label="Stacked bar of the December 2026 stress score. Exchange rate contributes 20.76 points, inflation 8.64, policy rate 8.10, oil price 6.31, reserves 5.66 and remittances 0."></div>
       </figure>
+    <div class="case-cols">
       <div class="prose">
         <p>Exchange rates move daily, inflation monthly, GDP yearly, and they all come in different units. Reading them side by side by hand is how people end up arguing from different numbers.</p>
         <p>The tracker pulls each source with Python, keeps dated raw backups, normalises every series against fixed historical bounds and weights it into one score. Fig. 0 at the top of this page is its output. The exchange rate does most of the work right now, which is exactly the kind of thing a single headline number would hide.</p>
       </div>
-      <ol class="pipe" aria-label="Macro tracker pipeline">
+      <aside class="case-side">
+        <p class="side-label">How it's built</p>
+        <ol class="pipe" aria-label="Macro tracker pipeline">
         <li>CBN, World Bank, Brent</li><li>Python</li><li>Dated backups</li><li>Normalise</li><li>Weighted index</li><li>Fabric + Power BI</li>
       </ol>
-      <p class="honest">An analytical monitor, not financial advice. The repo documents every source, bound and weight.</p>
-      <div class="repo-row">
+        <p class="honest">An analytical monitor, not financial advice. The repo documents every source, bound and weight.</p>
+        <div class="repo-row">
         <a class="repo" href="https://github.com/Elijjjaaaahhhhh/nigeria-macro-tracker" target="_blank" rel="noopener">See the pipeline <span aria-hidden="true">↗</span></a>
         <a class="repo ghost" href="https://app.powerbi.com/links/6r1cIiVavp?ctid=72ca12ad-1c5b-400e-a56e-de2f46920121&amp;pbi_source=linkShare" target="_blank" rel="noopener">Open the Power BI report <span aria-hidden="true">↗</span></a>
       </div>
+      </aside>
     </div>
+    
   </article>
 
   <!-- Amazing Grace -->
   <article class="case" id="retail">
-    <div class="case-meta">
-      <p class="case-type">Retail BI · SQL Server · DAX</p>
-      <h3>Amazing Grace Retail BI</h3>
-      <p class="case-line">Revenue you can see. Customers you can't.</p>
+    <header class="case-head">
+      <div class="case-title">
+        <p class="case-type">Retail BI · SQL Server · DAX</p>
+        <h3>Amazing Grace Retail BI</h3>
+        <p class="case-line">Revenue you can see. Customers you can't.</p>
+      </div>
       <ul class="facts">
         <li><b>₦413M</b><span>FY2025 revenue modelled</span></li>
         <li><b>22</b><span>tables in a star schema</span></li>
         <li><b>30+</b><span>DAX measures across 8 pages</span></li>
       </ul>
-    </div>
-    <div class="case-body">
-      <div class="fig-pair">
+    </header>
+    <div class="fig-pair">
         <figure class="fig">
           <figcaption class="figlabel"><b>Fig. 3a</b> Monthly revenue, FY2025 (₦ millions)</figcaption>
           <div class="chart" id="rev-chart" role="img" aria-label="Column chart of monthly revenue in 2025. November is the largest month at 106 million naira, about a quarter of the year."></div>
@@ -161,11 +176,21 @@
           <p class="waffle-note"><b>41%</b> of the year's sales had no customer attached.</p>
         </figure>
       </div>
+    <div class="case-cols">
       <div class="prose">
         <p>A thrift store in Lagos, a year of transactions, and a simple question: where does the money actually come from? I designed the SQL Server database, cleaned it in Power Query and built the model and report in Power BI, with separate views for the owner and for investors.</p>
         <p>Two things stood out. November alone brought in about a quarter of the year, which makes planning and stock timing a real risk. And four in ten naira came from walk-ins with no customer record, which is the cheapest growth lever the business has. Two suppliers also fell below the reliability threshold.</p>
       </div>
-      <div class="shots two">
+      <aside class="case-side">
+        <p class="side-label">How it's built</p>
+        <ol class="pipe" aria-label="Amazing Grace build">
+        <li>SQL Server database</li><li>Power Query</li><li>Star schema</li><li>30+ DAX measures</li><li>Owner and investor views</li>
+      </ol>
+        
+        <a class="repo" href="https://github.com/Elijjjaaaahhhhh/amazing-grace-thrift-store-analytics" target="_blank" rel="noopener">See the model and every page <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+    <div class="shots two">
         <button class="shot" data-full="assets/ag-seasonal.png" data-cap="Amazing Grace: seasonal and strategic insights page">
           <img src="assets/ag-seasonal.png" alt="Power BI seasonal insights page" loading="lazy"><span>Seasonal insights</span>
         </button>
@@ -173,8 +198,6 @@
           <img src="assets/ag-customers.png" alt="Power BI customer intelligence page" loading="lazy"><span>Customer intelligence</span>
         </button>
       </div>
-      <a class="repo" href="https://github.com/Elijjjaaaahhhhh/amazing-grace-thrift-store-analytics" target="_blank" rel="noopener">See the model and every page <span aria-hidden="true">↗</span></a>
-    </div>
   </article>
 </section>
 
@@ -258,7 +281,7 @@
 <!-- 04 PATH --------------------------------------------------------------- -->
 <section class="path" id="path" data-section="path">
   <header class="section-head">
-    <h2>The path so far</h2>
+    <h2>About me</h2>
   </header>
   <div class="path-grid">
     <div class="about">
@@ -272,14 +295,6 @@
         <figcaption class="figlabel"><b>Fig. 4</b> Work and study, 2024 to now</figcaption>
         <div class="chart" id="timeline" role="img" aria-label="Timeline: BSc Computer Science at Covenant University finished October 2024. PwC Nigeria IT intern November 2024 to February 2025. Surulere Local Government data and IT intern July 2025 to April 2026. CredPal BI analyst May 2026 to present."></div>
       </figure>
-      <div class="certs">
-        <p class="figlabel"><b>Microsoft certified, 2026</b></p>
-        <ul>
-          <li><span class="code">DP-600</span><span>Fabric Analytics Engineer Associate</span></li>
-          <li><span class="code">DP-700</span><span>Fabric Data Engineer Associate</span></li>
-          <li><span class="code">AI-300</span><span>Machine Learning Operations Engineer Associate</span></li>
-        </ul>
-      </div>
       <div class="kit">
         <div><p class="figlabel"><b>Build</b></p><p>SQL · PostgreSQL · SQL Server · MySQL · Microsoft Fabric · Python · pandas · ETL/ELT · GitHub Actions</p></div>
         <div><p class="figlabel"><b>Model</b></p><p>scikit-learn · forecasting · logistic PD models · calibration · temporal validation · feature engineering</p></div>
@@ -287,6 +302,25 @@
         <div><p class="figlabel"><b>Work with people</b></p><p>Requirements · metric contracts · analyst review · documentation · Engineering handoff</p></div>
       </div>
     </div>
+  </div>
+
+  <div class="cert-block" id="certifications">
+    <h3 class="sub-h">Certifications</h3>
+    <div class="cert-ms">
+      <p class="cert-issuer">Microsoft Certified</p>
+      <ul>
+        <li><span class="code">DP-600</span><span class="cname">Fabric Analytics Engineer Associate</span><span class="cyear">2026</span></li>
+        <li><span class="code">DP-700</span><span class="cname">Fabric Data Engineer Associate</span><span class="cyear">2026</span></li>
+        <li><span class="code">AI-300</span><span class="cname">Machine Learning Operations Engineer Associate</span><span class="cyear">2026</span></li>
+        <li><span class="code">PL-300</span><span class="cname">Power BI Data Analyst Associate</span><span class="cyear"></span></li>
+      </ul>
+    </div>
+    <ul class="cert-list">
+      <li><span class="ci">IBM · Coursera</span><span class="cn">Business Intelligence (BI) Analyst Professional Certificate</span></li>
+      <li><span class="ci">DataCamp</span><span class="cn">Data Analyst Associate</span></li>
+      <li><span class="ci">KPMG · Forage</span><span class="cn">U.S. Advisory Job Simulation</span></li>
+      <li><span class="ci">Udemy</span><span class="cn">Excel for Analytics</span></li>
+    </ul>
   </div>
 </section>
 
