@@ -23,9 +23,8 @@
     <li><a href="#top" data-nav="top"><span>00</span><b>Intro</b></a></li>
     <li><a href="#work" data-nav="work"><span>01</span><b>Work</b></a></li>
     <li><a href="#credpal" data-nav="credpal"><span>02</span><b>CredPal</b></a></li>
-    <li><a href="#method" data-nav="method"><span>03</span><b>Method</b></a></li>
-    <li><a href="#path" data-nav="path"><span>04</span><b>About</b></a></li>
-    <li><a href="#contact" data-nav="contact"><span>05</span><b>Contact</b></a></li>
+    <li><a href="#path" data-nav="path"><span>03</span><b>About</b></a></li>
+    <li><a href="#contact" data-nav="contact"><span>04</span><b>Contact</b></a></li>
   </ol>
   <div class="axis-fill" aria-hidden="true"></div>
 </nav>
@@ -221,75 +220,34 @@
     </header>
 
     <div class="tiles">
-      <div class="tile wide">
+      <div class="tile lead">
         <p class="t-label">Credit decisioning</p>
         <p class="t-big">LoanBot Gate 1</p>
-        <p class="t-copy">Designed and built a replacement first-gate credit assessment in Python and SQL. Bureau risk, borrowing pressure, source-quality checks and policy-based offer logic, packaged for Engineering to integrate in a sandbox.</p>
+        <p class="t-copy">A replacement first-gate credit assessment in Python and SQL: bureau risk, borrowing pressure and policy-based offers, handed to Engineering for sandbox integration.</p>
+      </div>
+      <div class="tile">
+        <p class="t-label">Dashboard I own</p>
+        <p class="t-big"><span class="count" data-to="500000" data-fmt="k">500K</span>+ users</p>
+        <p class="t-copy">Eight tabs: growth, applications, activation, income, loan book and credit utilisation.</p>
       </div>
       <div class="tile">
         <p class="t-label">Query performance</p>
         <div class="bars-mini" data-before="100" data-after="21" aria-hidden="true"><i></i><i></i></div>
         <p class="t-big"><span class="count" data-to="79">79</span>% faster</p>
-        <p class="t-copy">A full-history cohort query, restructured. Same population, same numbers, reconciled to source.</p>
-      </div>
-      <div class="tile">
-        <p class="t-label">Credit-risk research</p>
-        <p class="t-big"><span class="count" data-to="200000" data-fmt="k">200K</span>+ customers</p>
-        <p class="t-copy">One research base linking legacy and current decisions to outcomes, used to compare pooled and archetype-based PD models.</p>
-      </div>
-      <div class="tile">
-        <p class="t-label">Model evidence</p>
-        <div class="bars-mini grow" data-before="100" data-after="118.8" aria-hidden="true"><i></i><i></i></div>
-        <p class="t-big">+<span class="count" data-to="18.8" data-dec="1">18.8</span>%</p>
-        <p class="t-copy">More qualified cases for model review, by rebuilding pre-decision inputs from legacy systems.</p>
-      </div>
-      <div class="tile">
-        <p class="t-label">Dashboard</p>
-        <p class="t-big"><span class="count" data-to="500000" data-fmt="k">500K</span>+ users</p>
-        <p class="t-copy">An eight-tab BI dashboard I own: growth, applications, activation, income, loan book and credit utilisation.</p>
+        <p class="t-copy">A full-history cohort query, restructured and reconciled to source.</p>
       </div>
       <div class="tile">
         <p class="t-label">Repayments</p>
         <p class="t-big">₦<span class="count" data-to="6">6</span>bn+ reconciled</p>
-        <p class="t-copy">Across 25,000+ card transactions, plus Direct Debit and Recova reporting for payments and recovery teams.</p>
-      </div>
-      <div class="tile">
-        <p class="t-label">Underwriting visibility</p>
-        <p class="t-big"><span class="count" data-to="10000" data-fmt="k">10K</span>+ applications</p>
-        <p class="t-copy">Control views for gate outcomes, decision conflicts, queue ageing and human versus automated handling.</p>
+        <p class="t-copy">Across 25,000+ card transactions, plus Direct Debit and Recova reporting.</p>
       </div>
     </div>
+    <p class="credpal-also"><b>Also</b> a 200K-customer research base for PD models · 18.8% more qualified cases for model review · control views over 10K+ applications</p>
     <p class="credpal-foot">Summarised from my role. No customer records or internal code appear on this site.</p>
   </div>
 </section>
 
-<!-- 03 METHOD ------------------------------------------------------------- -->
-<section class="method" id="method" data-section="method">
-  <header class="section-head">
-    <h2>How I work</h2>
-    <p class="sec-lede">The chart is the last ten percent. Most of the value is decided before it.</p>
-  </header>
-  <ol class="steps">
-    <li>
-      <h3>Start with the decision</h3>
-      <p>Who will do what differently? A metric needs an agreed population, a definition and an action, not just a place on a dashboard.</p>
-    </li>
-    <li>
-      <h3>Get the grain right</h3>
-      <p>I check uniqueness, missing values and joins before anything else, and reconcile back to source so every number can be explained.</p>
-    </li>
-    <li>
-      <h3>Test what's really signal</h3>
-      <p>Simple baselines first. Models are tested forward in time, and features that don't earn their place get cut.</p>
-    </li>
-    <li>
-      <h3>Design for Monday</h3>
-      <p>Dashboards, searchable records and clean handoffs. Then I check it answers the question that started the work.</p>
-    </li>
-  </ol>
-</section>
-
-<!-- 04 PATH --------------------------------------------------------------- -->
+<!-- 03 PATH --------------------------------------------------------------- -->
 <section class="path" id="path" data-section="path">
   <header class="section-head">
     <h2>About me</h2>
@@ -300,6 +258,7 @@
       <p class="about-big">I'm Chidera. I also go by Elijah.</p>
       <p>I studied Computer Science at Covenant University (4.12 / 5.0, Second Class Upper), which is probably why I'm comfortable moving between a business question, a SQL query and a Python script in the same hour.</p>
       <p>What I enjoy most is finding the exact point where an answer stops being trustworthy: a join that quietly duplicates rows, a definition two teams read differently, a model peeking at information it wouldn't have in real life. Then fixing the path, not just the chart.</p>
+      <p class="about-rule">My rule of thumb: the chart is the last ten percent. Start with the decision, get the grain right, beat a simple baseline, then design for Monday morning.</p>
     </div>
     <div class="timeline-wrap">
       <figure class="fig">
