@@ -67,9 +67,41 @@
   </div>
 </section>
 
-<section class="home-work wrap">
+<section class="home-skills wrap" id="skills">
   <header class="sec-head">
     <span class="sec-no">01</span>
+    <h2>My <em>skills</em></h2>
+    <p>Strongest first. Hover or tap a skill to see how long I've used it and where it shows up on this site.</p>
+  </header>
+  <div class="hs">
+    <div class="hs-chips" role="tablist" aria-label="Skills">
+      <button type="button" role="tab" class="hs-chip on" id="hs-0" aria-selected="true" aria-controls="hs-panel" data-yrs="4" data-lvl="Expert" data-p="96" data-proof="My longest-running tool, used since 2022 across internships and every role since." data-href="" data-link=""><span>Excel</span><small>4 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-1" aria-selected="false" aria-controls="hs-panel" data-yrs="4" data-lvl="Expert" data-p="94" data-proof="Used since 2022 to turn analysis into a story a room can act on." data-href="" data-link=""><span>PowerPoint</span><small>4 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-2" aria-selected="false" aria-controls="hs-panel" data-yrs="3" data-lvl="Advanced" data-p="90" data-proof="DAX, Power Query and report design. Every project on this site ends in a Power BI report." data-href="/work/amazing-grace" data-link="Amazing Grace report"><span>Power BI</span><small>3 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-3" aria-selected="false" aria-controls="hs-panel" data-yrs="3" data-lvl="Advanced" data-p="84" data-proof="PostgreSQL and SQL Server. A layered 4.5M-row warehouse, and a cohort query I made 79% faster." data-href="/work/supplyguard" data-link="SupplyGuard warehouse"><span>SQL</span><small>3 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-4" aria-selected="false" aria-controls="hs-panel" data-yrs="3" data-lvl="Advanced" data-p="82" data-proof="Star schemas and semantic models, like the 22-table model behind Amazing Grace." data-href="/work/amazing-grace" data-link="Amazing Grace model"><span>Data modelling</span><small>3 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-5" aria-selected="false" aria-controls="hs-panel" data-yrs="2" data-lvl="Strong" data-p="74" data-proof="pandas pipelines, controls and models: the macro pipeline that refreshes itself every Monday." data-href="/work/macro-tracker" data-link="Macro Tracker pipeline"><span>Python</span><small>2 yrs</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-6" aria-selected="false" aria-controls="hs-panel" data-yrs="1" data-lvl="Strong" data-p="68" data-proof="DP-600 and DP-700 certified. The Macro Tracker report runs on Fabric." data-href="/work/macro-tracker" data-link="Macro Tracker"><span>Microsoft Fabric</span><small>1 yr</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-7" aria-selected="false" aria-controls="hs-panel" data-yrs="1" data-lvl="Working" data-p="62" data-proof="Scheduled extract, normalise and load, with dated backups when a source fails." data-href="/work/macro-tracker" data-link="Macro Tracker pipeline"><span>ETL pipelines</span><small>1 yr</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-8" aria-selected="false" aria-controls="hs-panel" data-yrs="1" data-lvl="Working" data-p="50" data-proof="Gradient boosting tested strictly forward in time, 7.6% better than the best baseline." data-href="/work/supplyguard" data-link="SupplyGuard forecast"><span>Forecasting</span><small>1 yr</small></button>
+      <button type="button" role="tab" class="hs-chip" id="hs-9" aria-selected="false" aria-controls="hs-panel" data-yrs="1" data-lvl="Working" data-p="60" data-proof="Logistic PD candidates and the Gate 1 upgrade to CredPal&#x27;s credit decisioning." data-href="/experience" data-link="Gate 1 at CredPal"><span>Credit risk models</span><small>1 yr</small></button>
+    </div>
+    <div class="hs-panel" id="hs-panel" role="tabpanel" aria-labelledby="hs-0" aria-live="polite">
+      <div class="hs-yrs"><b id="hs-y">4</b><span>years</span></div>
+      <div class="hs-mid">
+        <p class="hs-name"><span id="hs-n">Excel</span><span class="sk-lvl sk-expert" id="hs-l">Expert</span></p>
+        <span class="hs-bar"><i id="hs-b" style="--p:0.96"></i></span>
+        <p class="hs-proof" id="hs-pf">My longest-running tool, used since 2022 across internships and every role since.</p>
+      </div>
+      <a class="hs-go" id="hs-a" href="/work" hidden><span id="hs-k"></span> <i aria-hidden="true">→</i></a>
+    </div>
+    <a class="all-work" href="/about#skills" data-label="About">Every skill, with years and level →</a>
+  </div>
+</section>
+
+<section class="home-work wrap">
+  <header class="sec-head">
+    <span class="sec-no">02</span>
     <h2>Selected <em>work</em></h2>
     <p>Three projects, each with its own page. Pick one to go inside.</p>
   </header>
@@ -89,7 +121,7 @@
 
 <section class="home-now">
   <a class="wrap hn-in" href="/experience" data-label="Experience">
-    <span class="sec-no">02 · Experience, now</span>
+    <span class="sec-no">03 · Experience, now</span>
     <span class="hn-h">BI Analyst at <em>CredPal</em></span>
     <span class="hn-stats"><span><b>Gate&nbsp;1</b>credit model upgrade</span><span><b>100K+</b>users in my dashboard</span><span><b class="red">79%</b>faster cohort query</span></span>
     <span class="hn-before">Before that: NYSC data and IT posting · PwC Nigeria IT intern · BSc Computer Science</span>
@@ -98,7 +130,7 @@
 </section>
 
 <a class="next-page wrap" href="/about" data-label="About me">
-  <small>03 · Next</small><span class="np-t">About me</span><span class="np-a" aria-hidden="true">→</span>
+  <small>04 · Next</small><span class="np-t">About me</span><span class="np-a" aria-hidden="true">→</span>
 </a>
 
 </main>

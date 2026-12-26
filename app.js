@@ -437,6 +437,30 @@ document.addEventListener('click', e => {
 });
 addEventListener('pageshow', e => { if (e.persisted) { H.classList.remove('leaving', 'arriving', 'arrived'); delete H.dataset.tx; tx.getAnimations().forEach(x => x.cancel()); try { sessionStorage.removeItem('tx'); } catch {} if (menu) setMenu(false); } });
 
+/* ---------- home: skills strip, hover / tap / arrow keys ---------- */
+const chips = $$('.hs-chip'), hp = $('#hs-panel');
+function pickSkill(c, focus) {
+  if (!c || c.classList.contains('on')) { if (focus && c) c.focus(); return; }
+  chips.forEach(x => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+  $('#hs-n').textContent = c.querySelector('span').textContent;
+  $('#hs-y').textContent = c.dataset.yrs;
+  const l = $('#hs-l'); l.textContent = c.dataset.lvl; l.className = 'sk-lvl sk-' + c.dataset.lvl.toLowerCase();
+  $('#hs-b').style.setProperty('--p', c.dataset.p / 100);
+  $('#hs-pf').textContent = c.dataset.proof;
+  const a = $('#hs-a'); a.hidden = !c.dataset.href; if (c.dataset.href) { a.href = c.dataset.href; $('#hs-k').textContent = c.dataset.link; }
+  hp.setAttribute('aria-labelledby', c.id);
+  hp.classList.remove('swap'); void hp.offsetWidth; hp.classList.add('swap');
+  if (focus) c.focus();
+}
+if (chips.length) {
+  chips.forEach((c, i) => { c.tabIndex = i ? -1 : 0;
+    c.addEventListener('click', () => pickSkill(c));
+    c.addEventListener('focus', () => pickSkill(c));
+    if (matchMedia('(hover:hover)').matches) c.addEventListener('mouseenter', () => pickSkill(c));
+    c.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pickSkill(chips[(i + d + chips.length) % chips.length], true); } });
+  });
+}
+
 /* ---------- home: a peek at each project follows the cursor ---------- */
 const peek = $('#peek');
 if (peek && matchMedia('(hover:hover)').matches) {
