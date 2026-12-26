@@ -273,7 +273,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   if (t.id === 'dots') Dots && Dots.start();
   if (t.dataset.to) countUp(t);
 }), {threshold: .2, rootMargin: '0px 0px -5% 0px'});
-$$('.chart, #dots, .mini, [data-to]').forEach(n => io.observe(n));
+$$('.chart, #dots, .mini, [data-to], .skills').forEach(n => io.observe(n));
 
 let rw = innerWidth, rt;
 addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => {
