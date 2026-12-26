@@ -357,3 +357,90 @@ h1,h2,h3,.facts b,.t-big,.cert-ms .code,.waffle-note b,.mark{font-family:var(--d
 }
 @media (max-width:640px){.shots,.shots.one,.shots.two{grid-template-columns:1fr}}
 @media (max-width:640px){.pipe::before,.pipe::after{display:none!important}}
+
+/* =========================================================
+   EDITORIAL (26 Dec 2026): data-journalism look.
+   White page, serif headlines and body, mono chart labels,
+   one red-orange accent that always marks the finding.
+   ========================================================= */
+:root{
+  --paper:#FBFAF7; --card:#FFFFFF; --paper-2:#F1EFE9;
+  --ink:#151515; --ink-2:#3A3A3A; --ink-3:#5F5F5F; --rule:#DCD9D2;
+  --signal:#D9480F; --signal-ink:#B23A0A;
+  --display:"Newsreader", Georgia, serif;
+  --serif:"Newsreader", Georgia, serif;
+  --ui:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --axis:0px; --max:1120px;
+}
+body{font-family:var(--serif);font-size:19.5px;line-height:1.6;background:var(--paper)}
+body::before,body::after{display:none}
+.axis{display:none}
+.topbar{padding-left:var(--gutter);background:color-mix(in srgb, var(--paper) 92%, transparent);border-bottom:1px solid var(--rule)}
+.mark{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.01em}
+.mnav{display:flex!important;gap:22px;font-family:var(--ui);font-size:14.5px;font-weight:500}
+.mnav a{text-decoration:none;color:var(--ink-2)}
+.mnav a:hover{color:var(--signal-ink)}
+.status{font-family:var(--ui);font-size:13px}
+.pill{font-family:var(--ui);font-size:13px;font-weight:500;border-radius:2px}
+main,.foot{max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter);box-sizing:content-box}
+main>section{max-width:none}
+
+h1,h2,h3{font-family:var(--serif);font-variation-settings:normal;letter-spacing:-.015em;font-weight:600}
+h1{font-size:clamp(44px,6.2vw,86px);line-height:1.02;font-weight:600}
+h1 em{font-style:italic;font-weight:500;color:var(--signal-ink)}
+h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05}
+h3{font-size:clamp(30px,3.2vw,42px);line-height:1.08}
+.kicker,.case-type,.t-label,.side-label,.cert-issuer,.r-label{font-family:var(--ui)!important;font-size:12.5px!important;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--signal-ink)!important}
+.kicker{margin-bottom:18px!important}
+.lede{font-family:var(--serif);font-size:clamp(20px,1.7vw,23px);line-height:1.5;color:var(--ink-2)}
+.byline{grid-column:1/-1;margin:26px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--ui);font-size:14px;color:var(--ink-3)}
+.byline b{color:var(--ink);font-weight:600}
+.proof{font-family:var(--ui);font-size:13.5px;margin-top:10px}
+.btn{font-family:var(--ui);border-radius:2px}
+.link{font-family:var(--ui);font-size:14.5px}
+
+.section-head{border-top:2px solid var(--ink);margin-top:clamp(56px,9vh,100px);padding:22px 0 clamp(28px,5vh,48px)}
+.section-head .sec-lede{font-family:var(--serif);font-style:normal;font-size:clamp(20px,1.8vw,24px);color:var(--ink-2);max-width:52ch}
+.case{border-top:1px solid var(--rule)}
+.case-line{font-family:var(--serif);font-style:normal!important;font-size:clamp(21px,2vw,26px)!important;line-height:1.35!important;color:var(--ink)!important;max-width:38ch}
+.prose p{font-size:19.5px;max-width:64ch}
+.facts{border-top:1px solid var(--ink)}
+.facts b,.t-big,.waffle-note b,.cert-ms .code{font-family:var(--serif)!important;font-variation-settings:normal!important;font-weight:600!important;letter-spacing:-.01em}
+.facts span,.repo,.shot span,.cert-list .cn,.t-copy,.reading p,.fignote,.contact-lede,.mail{font-family:var(--ui)}
+.fig{background:var(--card);border:0;border-top:1px solid var(--ink);border-radius:0;padding:14px 0 10px;box-shadow:none}
+.fig-pair .fig{padding:14px 0 10px}
+.hero-fig{border-top:2px solid var(--ink)}
+.honest{border-left-color:var(--signal)!important}
+
+/* CredPal: a light boxed sidebar, not a dark band */
+.credpal{margin:clamp(56px,9vh,100px) 0 0!important;padding:0 0 40px!important;background:transparent!important;color:var(--ink)!important}
+.credpal::before{display:none}
+.credpal .section-head{margin-top:0}
+.section-head.light .sec-lede{color:var(--ink-2)}
+.tiles{background:var(--rule)!important;border:1px solid var(--rule)!important}
+.tile{background:var(--card)!important}
+.tile:hover{background:var(--paper-2)!important}
+.t-big{color:var(--ink)!important}
+.tile.lead .t-big{color:var(--signal-ink)!important}
+.t-copy{color:var(--ink-2)!important}
+.credpal-also{color:var(--ink-2)!important;font-family:var(--ui)}
+.credpal-also b{color:var(--signal-ink)!important}
+.credpal-foot{color:var(--ink-3)!important;font-family:var(--ui)}
+.bars-mini i{background:var(--rule)}
+.bars-mini i:last-child{background:var(--signal)}
+
+.cert-ms li{border:1px solid var(--rule);border-radius:0}
+.cert-ms li:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.cert-ms .code{color:var(--ink)!important}
+.about-big{font-family:var(--serif)}
+.about-rule{border-left-color:var(--signal)}
+.contact h2{font-variation-settings:normal;font-size:clamp(40px,6vw,84px)}
+.contact h2 em{color:var(--signal-ink)}
+.foot{font-family:var(--ui);font-size:12.5px}
+.tip{font-family:var(--ui)}
+@media (max-width:640px){
+  body{font-size:18px}
+  .prose p{font-size:18px}
+  .mnav{gap:14px;font-size:14px}
+  .status{display:none}
+}
