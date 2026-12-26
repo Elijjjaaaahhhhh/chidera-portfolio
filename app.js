@@ -355,15 +355,69 @@ function setMenu(open) {
 mbtn && mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-on')) setMenu(false); });
 
-/* ---------- page transitions: a red curtain with the next page's name ---------- */
-const H = document.documentElement, ctitle = $('.curtain .c-title');
-const NAMES = {'/':'Home','/work':'Work','/credpal':'CredPal','/about':'About','/contact':'Contact',
-  '/work/supplyguard':'SupplyGuard','/work/macro-tracker':'Macro Tracker','/work/amazing-grace':'Amazing Grace'};
+/* ---------- logo: split the name into letters so they can rise one by one ---------- */
+const mark = $('.mark'), whoIn = $('.who-in');
+if (whoIn) {
+  const name = whoIn.textContent; whoIn.textContent = '';
+  [...name, '.'].forEach((ch, i) => { const s = document.createElement('i'); s.textContent = ch; s.style.setProperty('--i', i); if (ch === '.') s.style.color = 'transparent'; whoIn.appendChild(s); });
+  const measure = () => {
+    mark.style.setProperty('--nw', whoIn.scrollWidth + 'px');
+    const stop = whoIn.lastChild.getBoundingClientRect(), dot = $('.mono .dot'), dr = dot.getBoundingClientRect(), st = getComputedStyle(dot).transform;
+    const cur = st && st !== 'none' ? new DOMMatrix(st).m41 : 0;
+    mark.style.setProperty('--dx', (stop.left + 1 - (dr.left - cur)) + 'px');
+  };
+  measure(); document.fonts && document.fonts.ready.then(measure);
+}
+
+/* ---------- top-right menu: slides out to the left as the mouse heads for it ---------- */
+const snav = $('.snav'), nbtn = $('#nav-btn'), topEl = $('#topbar');
+let pinned = false, closeT;
+function setNav(open) {
+  if (!snav) return;
+  clearTimeout(closeT);
+  snav.classList.toggle('open', open); topEl.classList.toggle('nav-open', open);
+  nbtn.setAttribute('aria-expanded', open); nbtn.setAttribute('aria-label', open ? 'Hide the pages' : 'Show the pages');
+  if (open) setTimeout(() => moveInd($('.top nav a.hov') || here), 60); else settle();
+}
+if (snav) {
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine) document.addEventListener('mousemove', e => {
+    if (pinned || getComputedStyle(snav).display === 'none') return;
+    const r = nbtn.getBoundingClientRect();
+    const near = e.clientY < r.bottom + 46 && e.clientX > r.left - 210;
+    const inside = snav.matches(':hover');
+    if (near || inside) { if (!snav.classList.contains('open')) setNav(true); else clearTimeout(closeT); }
+    else if (snav.classList.contains('open') && !snav.contains(document.activeElement)) { clearTimeout(closeT); closeT = setTimeout(() => setNav(false), 260); }
+  });
+  nbtn.addEventListener('click', () => { pinned = !snav.classList.contains('open'); setNav(pinned); });
+  snav.addEventListener('focusin', () => setNav(true));
+  snav.addEventListener('focusout', () => setTimeout(() => { if (!snav.contains(document.activeElement) && !pinned) setNav(false); }, 10));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && snav.classList.contains('open')) { pinned = false; setNav(false); nbtn.focus(); } });
+  document.addEventListener('click', e => { if (pinned && !snav.contains(e.target)) { pinned = false; setNav(false); } });
+}
+
+/* ---------- page transitions: every page has its own ---------- */
+const H = document.documentElement, tx = $('.tx'), txl = $('.tx .lbl');
+const PAGES = {'/':['home','Home'], '/work':['work','Projects'], '/experience':['exp','Experience'], '/about':['about','About'], '/contact':['contact','Contact'],
+  '/work/supplyguard':['sg','SupplyGuard'], '/work/macro-tracker':['macro','Macro Tracker'], '/work/amazing-grace':['ag','Amazing Grace']};
 const clean = p => (p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1')) || '/';
+const setOrigin = () => { const d = $('.mono .dot'); if (d) { const r = d.getBoundingClientRect(); H.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); } };
+function macroShape(off) { // the stress index's silhouette, shifted by off (in % of the screen)
+  const s = D.stress, n = 48, pts = [];
+  for (let k = 0; k <= n; k++) { const v = s[Math.round(k / n * (s.length - 1))][1]; pts.push(`${(k / n * 100).toFixed(2)}% ${((1 - v / 100) * 55 + off).toFixed(2)}%`); }
+  return pts;
+}
+const macroIn = () => tx.animate([{clipPath:`polygon(0% 100%, ${macroShape(100).join(', ')}, 100% 100%)`}, {clipPath:`polygon(0% 100%, ${macroShape(-60).join(', ')}, 100% 100%)`}], {duration:620, easing:'cubic-bezier(.7,0,.25,1)', fill:'forwards'});
+const macroOut = () => tx.animate([{clipPath:`polygon(0% 0%, ${macroShape(100).join(', ')}, 100% 0%)`}, {clipPath:`polygon(0% 0%, ${macroShape(-60).join(', ')}, 100% 0%)`}], {duration:640, delay:80, easing:'cubic-bezier(.7,0,.25,1)', fill:'forwards'});
 if (H.classList.contains('arriving')) {
-  try { sessionStorage.removeItem('curtain'); } catch {}
-  requestAnimationFrame(() => requestAnimationFrame(() => { H.classList.add('arrived'); H.classList.remove('arriving');
-    setTimeout(() => H.classList.remove('arrived'), 900); }));
+  try { sessionStorage.removeItem('tx'); } catch {}
+  setOrigin();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const k = H.dataset.tx;
+    H.classList.add('arrived'); H.classList.remove('arriving');
+    const a = k === 'macro' && tx.animate ? macroOut() : null;
+    setTimeout(() => { H.classList.remove('arrived'); if (a) a.cancel(); delete H.dataset.tx; }, 950);
+  }));
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
@@ -373,14 +427,15 @@ document.addEventListener('click', e => {
   if (u.origin !== location.origin || /\.(pdf|png|jpe?g|svg)$/i.test(u.pathname)) return;
   if (clean(u.pathname) === clean(location.pathname)) { if (!u.hash) { e.preventDefault(); scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); if (document.body.classList.contains('menu-on')) setMenu(false); } return; }
   e.preventDefault();
-  const label = a.dataset.label || NAMES[clean(u.pathname)] || '';
+  const [k, name] = PAGES[clean(u.pathname)] || ['dflt', a.dataset.label || ''];
   if (reduce) { location.href = u.href; return; }
-  ctitle.textContent = label;
-  try { sessionStorage.setItem('curtain', label); } catch {}
+  txl.textContent = name; H.dataset.tx = k; setOrigin();
+  try { sessionStorage.setItem('tx', JSON.stringify({k, l:name, t:Date.now()})); } catch {}
   H.classList.add('leaving');
-  setTimeout(() => { location.href = u.href; }, 560);
+  if (k === 'macro' && tx.animate) macroIn();
+  setTimeout(() => { location.href = u.href; }, k === 'contact' || k === 'home' || k === 'macro' ? 640 : 600);
 });
-addEventListener('pageshow', e => { if (e.persisted) { H.classList.remove('leaving', 'arriving', 'arrived'); try { sessionStorage.removeItem('curtain'); } catch {} if (menu) setMenu(false); } });
+addEventListener('pageshow', e => { if (e.persisted) { H.classList.remove('leaving', 'arriving', 'arrived'); delete H.dataset.tx; tx.getAnimations().forEach(x => x.cancel()); try { sessionStorage.removeItem('tx'); } catch {} if (menu) setMenu(false); } });
 
 /* ---------- home: a peek at each project follows the cursor ---------- */
 const peek = $('#peek');

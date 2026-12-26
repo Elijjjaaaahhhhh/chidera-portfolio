@@ -8,7 +8,7 @@
 <meta property="og:title" content="Ibeh Chidera Elijah Portfolio">
 <meta property="og:description" content="Chidera Elijah Ibeh is a business intelligence analyst in Lagos who builds the whole path from raw data to the decision: SQL, pipelines, models and Power BI.">
 <meta name="theme-color" content="#F3F1EC">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;if(sessionStorage.getItem("curtain"))document.documentElement.classList.add("arriving")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;var x=JSON.parse(sessionStorage.getItem("tx")||"null");if(x&&Date.now()-x.t<4000){document.documentElement.classList.add("arriving");document.documentElement.dataset.tx=x.k}}catch(e){}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,14 +16,14 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body data-page="/">
-<div class="curtain" aria-hidden="true"><span class="c-dot"></span><span class="c-title"></span></div>
-<script>try{var c=sessionStorage.getItem("curtain");if(c)document.querySelector(".c-title").textContent=c}catch(e){}</script>
+<div class="tx" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><span class="lbl"></span></div>
+<script>try{var x=JSON.parse(sessionStorage.getItem("tx")||"null");if(x)document.querySelector(".tx .lbl").textContent=x.l}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="grid-bg" aria-hidden="true"></div>
 <header class="top" id="topbar">
   <a class="mark" href="/" data-label="Home" aria-label="Chidera Elijah Ibeh, home">
     <span class="mono" aria-hidden="true"><b>c</b><b class="i">i<i class="stem"></i></b><i class="dot"></i></span>
-    <span class="who">Chidera Elijah Ibeh</span>
+    <span class="who"><span class="who-in">Chidera Elijah Ibeh</span></span>
   </a>
   <div class="ticker" aria-live="off">
     <i class="pulse"></i>
@@ -34,14 +34,17 @@
       <span>Open to BI and analytics engineering roles</span>
     </span></span>
   </div>
-  <nav aria-label="Main" id="nav"><a href="/work" data-label="Work">Work</a><a href="/credpal" data-label="CredPal">CredPal</a><a href="/about" data-label="About">About</a><a href="/contact" data-label="Contact">Contact</a><i class="nav-ind" aria-hidden="true"></i></nav>
+  <nav aria-label="Main" id="nav" class="snav">
+    <div class="snav-links" id="nav-links"><a href="/work" data-label="Projects">Projects</a><a href="/experience" data-label="Experience">Experience</a><a href="/about" data-label="About">About</a><a href="/contact" data-label="Contact">Contact</a><i class="nav-ind" aria-hidden="true"></i></div>
+    <button class="snav-btn" id="nav-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Show the pages"><span class="snav-cur">Menu</span><i class="snav-ic" aria-hidden="true"><b></b><b></b><b></b></i></button>
+  </nav>
   <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><i class="orb"></i></button>
   <a class="cv" href="/assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-open">Menu</span><span class="mb-close">Close</span><i></i></button>
   <i class="progress" id="progress" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" hidden>
-  <ol><li><a href="/work" data-label="Work"><small>01</small>Work</a></li><li><a href="/credpal" data-label="CredPal"><small>02</small>CredPal</a></li><li><a href="/about" data-label="About"><small>03</small>About</a></li><li><a href="/contact" data-label="Contact"><small>04</small>Contact</a></li></ol>
+  <ol><li><a href="/work" data-label="Projects"><small>01</small>Projects</a></li><li><a href="/experience" data-label="Experience"><small>02</small>Experience</a></li><li><a href="/about" data-label="About"><small>03</small>About</a></li><li><a href="/contact" data-label="Contact"><small>04</small>Contact</a></li></ol>
   <div class="menu-foot"><a href="mailto:elichidera@gmail.com">elichidera@gmail.com</a><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></div>
 </div>
 <main id="main">
@@ -81,15 +84,16 @@
       <span class="r-no">03</span><span class="r-name">Amazing Grace Retail BI<small>Retail BI · SQL Server · DAX</small></span><span class="r-num">26%</span><span class="r-go" aria-hidden="true">→</span>
     </a></li>
   </ol>
-  <a class="all-work" href="/work" data-label="Work">All the work, side by side →</a>
+  <a class="all-work" href="/work" data-label="Projects">All the work, side by side →</a>
 </section>
 
 <section class="home-now">
-  <a class="wrap hn-in" href="/credpal" data-label="CredPal">
-    <span class="sec-no">02 · Now</span>
+  <a class="wrap hn-in" href="/experience" data-label="Experience">
+    <span class="sec-no">02 · Experience, now</span>
     <span class="hn-h">BI Analyst at <em>CredPal</em></span>
     <span class="hn-stats"><span><b>Gate&nbsp;1</b>credit model upgrade</span><span><b>100K+</b>users in my dashboard</span><span><b class="red">79%</b>faster cohort query</span></span>
-    <span class="hn-go">Inside the role <i aria-hidden="true">→</i></span>
+    <span class="hn-before">Before that: NYSC data and IT posting · PwC Nigeria IT intern · BSc Computer Science</span>
+    <span class="hn-go">All my experience <i aria-hidden="true">→</i></span>
   </a>
 </section>
 
@@ -105,7 +109,7 @@
       <a class="sf-mail" href="mailto:elichidera@gmail.com">elichidera@gmail.com</a>
     </div>
     <ul class="sf-nav">
-      <li><a href="/" data-label="Home">Home</a></li><li><a href="/work" data-label="Work">Work</a></li><li><a href="/credpal" data-label="CredPal">CredPal</a></li><li><a href="/about" data-label="About">About</a></li><li><a href="/contact" data-label="Contact">Contact</a></li>
+      <li><a href="/" data-label="Home">Home</a></li><li><a href="/work" data-label="Projects">Projects</a></li><li><a href="/experience" data-label="Experience">Experience</a></li><li><a href="/about" data-label="About">About</a></li><li><a href="/contact" data-label="Contact">Contact</a></li>
     </ul>
     <ul class="sf-nav">
       <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
