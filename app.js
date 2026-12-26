@@ -24,6 +24,7 @@ const hideTip = () => tip.classList.remove('show');
 
 /* ---------- stress index: the giant number follows your cursor ---------- */
 function setReading(i) {
+  if (!$('#stress-read')) return;
   const [d, v] = D.stress[i];
   const [b, r] = band(v);
   $('#stress-read').innerHTML = `<span>${v.toFixed(2)}</span>`;
@@ -262,7 +263,7 @@ fetch('https://raw.githubusercontent.com/Elijjjaaaahhhhh/nigeria-macro-tracker/m
     const lastRow = rows[rows.length - 1];
     D.contrib = names.map(([n, k]) => [n, +lastRow[col(k)] || 0]);
     setLive();
-    ['stress-chart', 'contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b.classList.contains('in')) finish(b); });
+    ['stress-chart', 'contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b && b.classList.contains('in')) finish(b); });
   }).catch(() => {});
 
 const io = new IntersectionObserver(es => es.forEach(en => {
@@ -272,7 +273,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   if (t.id === 'dots') Dots && Dots.start();
   if (t.dataset.to) countUp(t);
 }), {threshold: .2, rootMargin: '0px 0px -5% 0px'});
-$$('.chart, #dots, .mini, [data-to]').forEach(n => io.observe(n));
+$$('.chart, #dots, .mini, [data-to], .skills').forEach(n => io.observe(n));
 
 let rw = innerWidth, rt;
 addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => {
@@ -281,9 +282,6 @@ addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidt
 }, 150); });
 
 /* ---------- nav highlight ---------- */
-const navs = Object.fromEntries($$('.top nav a').map(a => [a.getAttribute('href').slice(1), a]));
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Object.values(navs).forEach(a => a.classList.remove('on')); navs[e.target.id]?.classList.add('on'); moveInd(navs[e.target.id]); } else if (e.target.id === 'now' && e.boundingClientRect.top > 0) { Object.values(navs).forEach(a => a.classList.remove('on')); moveInd(null); } }), {rootMargin:'-45% 0px -50% 0px'});
-['now', 'work', 'about', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) sio.observe(s); });
 
 /* ---------- lightbox ---------- */
 const lb = $('#lightbox');
@@ -326,16 +324,152 @@ function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   prog.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
   bar.classList.toggle('compact', y > 40);
-  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open);
+  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open && !document.body.classList.contains('menu-on'));
   lastY = y; ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
 onScroll();
 
 /* ---------- copy email ---------- */
-$('#copy-email').addEventListener('click', async e => {
+$('#copy-email') && $('#copy-email').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText('elichidera@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select the address to copy'; }
   setTimeout(() => b.textContent = 'Copy', 2200);
 });
+
+/* ---------- nav pill: sits on the current page, follows the mouse ---------- */
+const here = $('.top nav a.on');
+const settle = () => { $$('.top nav a').forEach(a => a.classList.remove('hov')); moveInd(here); };
+$$('.top nav a').forEach(a => a.addEventListener('mouseenter', () => { $$('.top nav a').forEach(x => x.classList.toggle('hov', x === a)); moveInd(a); }));
+nav.addEventListener('mouseleave', settle);
+if (here) { ind.style.transition = 'none'; moveInd(here); requestAnimationFrame(() => requestAnimationFrame(() => ind.style.transition = '')); }
+document.fonts && document.fonts.ready.then(() => { if (!nav.matches(':hover')) moveInd(here); });
+
+/* ---------- phone menu ---------- */
+const mbtn = $('#menu-btn'), menu = $('#menu');
+function setMenu(open) {
+  mbtn.setAttribute('aria-expanded', open); document.body.classList.toggle('menu-on', open);
+  if (open) { menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open'))); }
+  else { menu.classList.remove('open'); setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 300); }
+}
+mbtn && mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-on')) setMenu(false); });
+
+/* ---------- logo: split the name into letters so they can rise one by one ---------- */
+const mark = $('.mark'), whoIn = $('.who-in');
+if (whoIn) {
+  const name = whoIn.textContent; whoIn.textContent = '';
+  [...name, '.'].forEach((ch, i) => { const s = document.createElement('i'); s.textContent = ch; s.style.setProperty('--i', i); if (ch === '.') s.style.color = 'transparent'; whoIn.appendChild(s); });
+  const measure = () => {
+    mark.style.setProperty('--nw', whoIn.scrollWidth + 'px');
+    const stop = whoIn.lastChild.getBoundingClientRect(), dot = $('.mono .dot'), dr = dot.getBoundingClientRect(), st = getComputedStyle(dot).transform;
+    const cur = st && st !== 'none' ? new DOMMatrix(st).m41 : 0;
+    mark.style.setProperty('--dx', (stop.left + 1 - (dr.left - cur)) + 'px');
+  };
+  measure(); document.fonts && document.fonts.ready.then(measure);
+}
+
+/* ---------- top-right menu: slides out to the left as the mouse heads for it ---------- */
+const snav = $('.snav'), nbtn = $('#nav-btn'), topEl = $('#topbar');
+let pinned = false, closeT;
+function setNav(open) {
+  if (!snav) return;
+  clearTimeout(closeT);
+  snav.classList.toggle('open', open); topEl.classList.toggle('nav-open', open);
+  nbtn.setAttribute('aria-expanded', open); nbtn.setAttribute('aria-label', open ? 'Hide the pages' : 'Show the pages');
+  if (open) setTimeout(() => moveInd($('.top nav a.hov') || here), 60); else settle();
+}
+if (snav) {
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine) document.addEventListener('mousemove', e => {
+    if (pinned || getComputedStyle(snav).display === 'none') return;
+    const r = nbtn.getBoundingClientRect();
+    const near = e.clientY < r.bottom + 46 && e.clientX > r.left - 210;
+    const inside = snav.matches(':hover');
+    if (near || inside) { if (!snav.classList.contains('open')) setNav(true); else clearTimeout(closeT); }
+    else if (snav.classList.contains('open') && !snav.contains(document.activeElement)) { clearTimeout(closeT); closeT = setTimeout(() => setNav(false), 260); }
+  });
+  nbtn.addEventListener('click', () => { pinned = !snav.classList.contains('open'); setNav(pinned); });
+  snav.addEventListener('focusin', () => setNav(true));
+  snav.addEventListener('focusout', () => setTimeout(() => { if (!snav.contains(document.activeElement) && !pinned) setNav(false); }, 10));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && snav.classList.contains('open')) { pinned = false; setNav(false); nbtn.focus(); } });
+  document.addEventListener('click', e => { if (pinned && !snav.contains(e.target)) { pinned = false; setNav(false); } });
+}
+
+/* ---------- page transitions: every page has its own ---------- */
+const H = document.documentElement, tx = $('.tx'), txl = $('.tx .lbl');
+const PAGES = {'/':['home','Home'], '/work':['work','Projects'], '/experience':['exp','Experience'], '/about':['about','About'], '/contact':['contact','Contact'],
+  '/work/supplyguard':['sg','SupplyGuard'], '/work/macro-tracker':['macro','Macro Tracker'], '/work/amazing-grace':['ag','Amazing Grace']};
+const clean = p => (p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1')) || '/';
+const setOrigin = () => { const d = $('.mono .dot'); if (d) { const r = d.getBoundingClientRect(); H.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); } };
+function macroShape(off) { // the stress index's silhouette, shifted by off (in % of the screen)
+  const s = D.stress, n = 48, pts = [];
+  for (let k = 0; k <= n; k++) { const v = s[Math.round(k / n * (s.length - 1))][1]; pts.push(`${(k / n * 100).toFixed(2)}% ${((1 - v / 100) * 55 + off).toFixed(2)}%`); }
+  return pts;
+}
+const macroIn = () => tx.animate([{clipPath:`polygon(0% 100%, ${macroShape(100).join(', ')}, 100% 100%)`}, {clipPath:`polygon(0% 100%, ${macroShape(-60).join(', ')}, 100% 100%)`}], {duration:620, easing:'cubic-bezier(.7,0,.25,1)', fill:'forwards'});
+const macroOut = () => tx.animate([{clipPath:`polygon(0% 0%, ${macroShape(100).join(', ')}, 100% 0%)`}, {clipPath:`polygon(0% 0%, ${macroShape(-60).join(', ')}, 100% 0%)`}], {duration:640, delay:80, easing:'cubic-bezier(.7,0,.25,1)', fill:'forwards'});
+if (H.classList.contains('arriving')) {
+  try { sessionStorage.removeItem('tx'); } catch {}
+  setOrigin();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const k = H.dataset.tx;
+    H.classList.add('arrived'); H.classList.remove('arriving');
+    const a = k === 'macro' && tx.animate ? macroOut() : null;
+    setTimeout(() => { H.classList.remove('arrived'); if (a) a.cancel(); delete H.dataset.tx; }, 950);
+  }));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target === '_blank' || a.hasAttribute('download')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || /\.(pdf|png|jpe?g|svg)$/i.test(u.pathname)) return;
+  if (clean(u.pathname) === clean(location.pathname)) { if (!u.hash) { e.preventDefault(); scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); if (document.body.classList.contains('menu-on')) setMenu(false); } return; }
+  e.preventDefault();
+  const [k, name] = PAGES[clean(u.pathname)] || ['dflt', a.dataset.label || ''];
+  if (reduce) { location.href = u.href; return; }
+  txl.textContent = name; H.dataset.tx = k; setOrigin();
+  try { sessionStorage.setItem('tx', JSON.stringify({k, l:name, t:Date.now()})); } catch {}
+  H.classList.add('leaving');
+  if (k === 'macro' && tx.animate) macroIn();
+  setTimeout(() => { location.href = u.href; }, k === 'contact' || k === 'home' || k === 'macro' ? 640 : 600);
+});
+addEventListener('pageshow', e => { if (e.persisted) { H.classList.remove('leaving', 'arriving', 'arrived'); delete H.dataset.tx; tx.getAnimations().forEach(x => x.cancel()); try { sessionStorage.removeItem('tx'); } catch {} if (menu) setMenu(false); } });
+
+/* ---------- home: skills strip, hover / tap / arrow keys ---------- */
+const chips = $$('.hs-chip'), hp = $('#hs-panel');
+function pickSkill(c, focus) {
+  if (!c || c.classList.contains('on')) { if (focus && c) c.focus(); return; }
+  chips.forEach(x => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+  $('#hs-n').textContent = c.querySelector('span').textContent;
+  $('#hs-y').textContent = c.dataset.yrs;
+  const l = $('#hs-l'); l.textContent = c.dataset.lvl; l.className = 'sk-lvl sk-' + c.dataset.lvl.toLowerCase();
+  $('#hs-b').style.setProperty('--p', c.dataset.p / 100);
+  $('#hs-pf').textContent = c.dataset.proof;
+  const a = $('#hs-a'); a.hidden = !c.dataset.href; if (c.dataset.href) { a.href = c.dataset.href; $('#hs-k').textContent = c.dataset.link; }
+  hp.setAttribute('aria-labelledby', c.id);
+  hp.classList.remove('swap'); void hp.offsetWidth; hp.classList.add('swap');
+  if (focus) c.focus();
+}
+if (chips.length) {
+  chips.forEach((c, i) => { c.tabIndex = i ? -1 : 0;
+    c.addEventListener('click', () => pickSkill(c));
+    c.addEventListener('focus', () => pickSkill(c));
+    if (matchMedia('(hover:hover)').matches) c.addEventListener('mouseenter', () => pickSkill(c));
+    c.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pickSkill(chips[(i + d + chips.length) % chips.length], true); } });
+  });
+}
+
+/* ---------- home: a peek at each project follows the cursor ---------- */
+const peek = $('#peek');
+if (peek && matchMedia('(hover:hover)').matches) {
+  let px = 0, py = 0, tx = 0, ty = 0, on = false, rafP = null;
+  const loop = () => { px += (tx - px) * .16; py += (ty - py) * .16; peek.style.left = px + 'px'; peek.style.top = py + 'px'; rafP = on || Math.abs(tx - px) > .5 ? requestAnimationFrame(loop) : null; };
+  $$('.row[data-img]').forEach(r => {
+    r.addEventListener('mouseenter', e => { peek.src = r.dataset.img; on = true; if (!rafP) { px = tx = e.clientX + 200; py = ty = e.clientY; rafP = requestAnimationFrame(loop); } peek.classList.add('show'); });
+    r.addEventListener('mousemove', e => { tx = e.clientX + Math.min(260, innerWidth * .18); ty = e.clientY; });
+    r.addEventListener('mouseleave', () => { on = false; peek.classList.remove('show'); });
+  });
+}
 })();

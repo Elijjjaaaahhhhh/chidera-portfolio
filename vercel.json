@@ -2,5 +2,8 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/credpal", "destination": "/experience", "permanent": false }
+  ]
 }
