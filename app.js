@@ -45,9 +45,9 @@ function drawStress() {
   let p = ''; pts.forEach(([, v], i) => p += (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1));
   el('path', {d: p + `L${x(pts.length-1)},${y(0)}L${x(0)},${y(0)}Z`, fill:C.ink, 'fill-opacity':.06, class:'fade'}, svg);
   const line = el('path', {d:p, fill:'none', stroke:C.ink, 'stroke-width':2, 'stroke-linejoin':'round', class:'draw'}, svg); setLen(line);
-  const peak = pts.findIndex(q => q[0] === '2024-11');
+  const peak = pts.reduce((b, q, i) => q[1] > pts[b][1] ? i : b, 0);
   if (peak > -1) { const g = el('g', {class:'fade'}, svg); el('circle', {cx:x(peak), cy:y(pts[peak][1]), r:3.5, fill:C.paper, stroke:C.ink, 'stroke-width':1.5}, g);
-    txt(g, x(peak) + (narrow ? -8 : 0), y(pts[peak][1]) - 12, 'Peak 79.4, Nov 2024', {'text-anchor': narrow ? 'end' : 'middle', fill:C.ink, 'font-size':11}); }
+    txt(g, x(peak) + (narrow ? -8 : 0), y(pts[peak][1]) - 12, `Peak ${pts[peak][1].toFixed(1)}, ${MONTHS[+pts[peak][0].slice(5,7)-1]} ${pts[peak][0].slice(0,4)}`, {'text-anchor': narrow ? 'end' : 'middle', fill:C.ink, 'font-size':11}); }
   const li = pts.length - 1, g = el('g', {class:'fade'}, svg);
   const ring = el('circle', {cx:x(li), cy:y(pts[li][1]), r:6, fill:'none', stroke:C.red, 'stroke-width':1.5}, g);
   if (!reduce) { el('animate', {attributeName:'r', values:'6;14;6', dur:'2.4s', repeatCount:'indefinite'}, ring); el('animate', {attributeName:'opacity', values:'1;0;1', dur:'2.4s', repeatCount:'indefinite'}, ring); }
