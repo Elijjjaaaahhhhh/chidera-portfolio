@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ibeh Chidera Elijah Portfolio</title>
-<meta name="claude:search" content="Personal portfolio of a business intelligence analyst in Lagos. Huge numbers on a visible grid, one red accent, interactive charts drawn from real project data, case studies, certifications and contact details.">
 <meta name="description" content="Chidera Elijah Ibeh is a business intelligence analyst in Lagos who builds the whole path from raw data to the decision: SQL, pipelines, models and Power BI.">
 <meta property="og:title" content="Ibeh Chidera Elijah Portfolio">
-<meta property="og:description" content="SQL, pipelines, forecasting and Power BI. Data, made obvious.">
+<meta property="og:description" content="Chidera Elijah Ibeh is a business intelligence analyst in Lagos who builds the whole path from raw data to the decision: SQL, pipelines, models and Power BI.">
 <meta name="theme-color" content="#F3F1EC">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;if(sessionStorage.getItem("curtain"))document.documentElement.classList.add("arriving")}catch(e){}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<a class="skip" href="#work">Skip to the work</a>
+<body data-page="/">
+<div class="curtain" aria-hidden="true"><span class="c-dot"></span><span class="c-title"></span></div>
+<script>try{var c=sessionStorage.getItem("curtain");if(c)document.querySelector(".c-title").textContent=c}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
 <div class="grid-bg" aria-hidden="true"></div>
-
 <header class="top" id="topbar">
-  <a class="mark" href="#top" aria-label="Chidera Elijah Ibeh, back to top">
+  <a class="mark" href="/" data-label="Home" aria-label="Chidera Elijah Ibeh, home">
     <span class="mono" aria-hidden="true"><b>c</b><b class="i">i<i class="stem"></i></b><i class="dot"></i></span>
     <span class="who">Chidera Elijah Ibeh</span>
   </a>
@@ -34,17 +34,17 @@
       <span>Open to BI and analytics engineering roles</span>
     </span></span>
   </div>
-  <nav aria-label="Sections" id="nav">
-    <a href="#now">Now</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-    <i class="nav-ind" aria-hidden="true"></i>
-  </nav>
+  <nav aria-label="Main" id="nav"><a href="/work" data-label="Work">Work</a><a href="/credpal" data-label="CredPal">CredPal</a><a href="/about" data-label="About">About</a><a href="/contact" data-label="Contact">Contact</a><i class="nav-ind" aria-hidden="true"></i></nav>
   <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><i class="orb"></i></button>
-  <a class="cv" href="assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <a class="cv" href="/assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-open">Menu</span><span class="mb-close">Close</span><i></i></button>
   <i class="progress" id="progress" aria-hidden="true"></i>
 </header>
-
-<main>
-<!-- HERO -->
+<div class="menu" id="menu" hidden>
+  <ol><li><a href="/work" data-label="Work"><small>01</small>Work</a></li><li><a href="/credpal" data-label="CredPal"><small>02</small>CredPal</a></li><li><a href="/about" data-label="About"><small>03</small>About</a></li><li><a href="/contact" data-label="Contact"><small>04</small>Contact</a></li></ol>
+  <div class="menu-foot"><a href="mailto:elichidera@gmail.com">elichidera@gmail.com</a><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></div>
+</div>
+<main id="main">
 <section class="hero" id="top">
   <p class="eyebrow">Business Intelligence Analyst · Lagos</p>
   <h1><span class="line">Data, made</span> <em>obvious.</em></h1>
@@ -57,266 +57,73 @@
   <div class="hero-foot">
     <p class="lede">I build the whole path: the SQL and pipelines underneath, the models in the middle, and the dashboard someone actually opens on Monday morning.</p>
     <div class="actions">
-      <a class="btn" href="#work">See the work</a>
-      <a class="btn line" href="assets/chidera-ibeh-cv.pdf" download>CV ↓</a>
-      <a class="certs" href="#certifications">Microsoft Certified<br><b>DP-600 · DP-700 · AI-300</b></a>
+      <a class="btn" href="/work">See the work</a>
+      <a class="btn line" href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a>
+      <a class="certs" href="/about#certifications">Microsoft Certified<br><b>DP-600 · DP-700 · AI-300</b></a>
     </div>
   </div>
 </section>
 
-<!-- NOW -->
-<section class="now" id="now">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-no">01</span>
-      <h2>Now: BI Analyst at <em>CredPal</em></h2>
-      <p>Since May 2026, across lending, growth, payments, recovery and investments, usually between a stakeholder's question and an engineer's ticket.</p>
-    </header>
-    <div class="tiles">
-      <div class="tile">
-        <span class="t-n">Gate&nbsp;1</span>
-        <p class="t-h">credit model upgrade</p>
-        <p>An upgrade to the first gate of CredPal's credit decisioning, built in Python and SQL: bureau risk, borrowing pressure and policy-based offers, handed to Engineering for sandbox integration.</p>
-      </div>
-      <div class="tile">
-        <span class="t-n"><span class="count" data-to="100" data-suf="K+">100K+</span></span>
-        <p class="t-h">users in the dashboard I own</p>
-        <p>Eight tabs: growth, applications, activation, income, loan book and credit utilisation.</p>
-      </div>
-      <div class="tile">
-        <span class="t-n red"><span class="count" data-to="79" data-suf="%">79%</span></span>
-        <p class="t-h">faster cohort query</p>
-        <div class="mini" aria-hidden="true"><i style="--w:100%"></i><i style="--w:21%"></i></div>
-        <p>A full-history query, restructured and reconciled to source.</p>
-      </div>
-      <div class="tile">
-        <span class="t-n">₦bn</span>
-        <p class="t-h">in repayments reconciled</p>
-        <p>Billions in naira of card repayments, reconciled at transaction level, plus Direct Debit and recovery reporting.</p>
-      </div>
-    </div>
-    <p class="also"><b>Also</b> a 100K+ customer research base for PD models · 18.8% more qualified cases for model review · control views over 10K+ applications</p>
-    <p class="fine">Summarised from my role. No customer records or internal code appear on this site.</p>
-  </div>
-</section>
-
-<!-- WORK -->
-<section class="work" id="work">
-  <header class="sec-head wrap">
-    <span class="sec-no">02</span>
+<section class="home-work wrap">
+  <header class="sec-head">
+    <span class="sec-no">01</span>
     <h2>Selected <em>work</em></h2>
-    <p>Three projects, one habit: start with the decision someone needs to make, then build backwards until the data can carry it.</p>
+    <p>Three projects, each with its own page. Pick one to go inside.</p>
   </header>
-
-  <!-- SupplyGuard -->
-  <article class="case wrap" id="supplyguard">
-    <div class="case-top">
-      <div class="case-id">
-        <p class="kick"><span>A</span> Forecasting · Data engineering · Power BI</p>
-        <h3>SupplyGuard</h3>
-        <div class="giant">7.6<sup>%</sup></div>
-        <p class="claim"><b>less forecast error than the best baseline,</b> then turned into a funded order.</p>
-      </div>
-      <figure class="fig">
-        <figcaption>Next-day forecast error on the holdout set · MAE, lower is better</figcaption>
-        <div class="chart" id="mae-chart" role="img" aria-label="Bar chart of mean absolute error. Previous day 0.5041, same weekday 0.4991, seven-day rolling mean 0.4129, SupplyGuard model 0.3815, which is 7.6 percent lower than the rolling baseline."></div>
-      </figure>
-    </div>
-    <ul class="facts">
-      <li><b>4.5M</b><span>retail rows in a PostgreSQL warehouse</span></li>
-      <li><b>350K</b><span>held-out rows the model never saw</span></li>
-      <li><b>8</b><span>page Power BI control tower</span></li>
-    </ul>
-    <div class="case-body">
-      <div class="prose">
-        <p>Planners don't buy forecasts, they buy stock. So the prediction runs all the way to an order, weighing stock on hand, lead times, supplier reliability and a budget that can't fund everything.</p>
-        <p>Underneath is a layered warehouse (raw, staging, core, feature, mart) loaded from 4.5 million real retail rows. The gradient-boosting model was tested strictly forward in time, and I dropped the weather features when they made validation worse.</p>
-      </div>
-      <aside class="side">
-        <p class="label">How it's built</p>
-        <ol class="pipe"><li>Parquet</li><li>Raw</li><li>Staging</li><li>Core</li><li>Features</li><li>Forecast</li><li>Order logic</li><li>Power BI</li></ol>
-        <p class="honest">Demand data is real (FreshRetailNet-50K). Stock, supplier and budget inputs are simulated for 1,000 store-product series, so the orders are a working prototype, not claimed savings.</p>
-        <a class="repo" href="https://github.com/Elijjjaaaahhhhh/supplyguard" target="_blank" rel="noopener">Code and write-up ↗</a>
-      </aside>
-    </div>
-    <div class="shots two">
-      <button class="shot" data-full="assets/sg-01.png" data-cap="SupplyGuard: observed history, next-day forecast and its lineage"><img src="assets/sg-01.png" alt="Power BI page with sales history and a dated forecast" loading="lazy"><span>History and forecast</span></button>
-      <button class="shot" data-full="assets/sg-02.png" data-cap="SupplyGuard: inventory risk, the feasible order, and the funded action"><img src="assets/sg-02.png" alt="Power BI page showing inventory risk and a funded reorder decision" loading="lazy"><span>Risk to action</span></button>
-    </div>
-  </article>
-
-  <!-- Macro tracker -->
-  <article class="case wrap" id="macro">
-    <div class="case-top stack">
-      <div class="case-id row">
-        <div>
-          <p class="kick"><span>B</span> Automation · Microsoft Fabric · Power BI</p>
-          <h3>Nigeria Macro Tracker</h3>
-          <p class="claim">Six signals that never agree, folded into <b>one score that refreshes every Monday.</b></p>
-        </div>
-        <div class="live-read">
-          <p class="label"><i class="pulse"></i>Latest reading · <span data-live="month">December 2026</span></p>
-          <div class="giant" id="stress-read"><span data-live="score">49.17</span></div>
-          <p class="band" id="stress-band">Amber band, 34 to 66</p>
-        </div>
-      </div>
-      <figure class="fig">
-        <figcaption>Nigeria economic stress index, monthly, Dec 2016 to now · hover or drag to read any month</figcaption>
-        <div class="chart" id="stress-chart" role="img" aria-label="Line chart of Nigeria's economic stress index from 2016 to 2026. It peaked at 78.27 in November 2024 and reads 49.17 in December 2026."></div>
-      </figure>
-    </div>
-    <ul class="facts">
-      <li><b>6</b><span>weighted indicators from CBN, World Bank and market data</span></li>
-      <li><b>52</b><span>automatic refreshes a year via GitHub Actions</span></li>
-      <li><b><span data-live="fxshare">42%</span></b><span>of today's score comes from the naira alone</span></li>
-    </ul>
-    <div class="case-body">
-      <div class="prose">
-        <p>One 0 to 100 score for how much pressure Nigeria's economy is under. It weighs the naira exchange rate and inflation (25% each), oil price (20%), reserves (15%), the policy rate (10%) and remittances (5%). Under 34 is green, over 66 is red.</p>
-        <p>I shipped the pipeline on 12 March 2026, and GitHub Actions has refreshed it every Monday since. The headline has barely moved. The mix has: inflation, the policy rate and reserves eased while oil added pressure. A single number hides that, so the bars show the parts.</p>
-      </div>
-      <figure class="fig">
-        <figcaption>Points per indicator in the <span data-live="month">December 2026</span> score, with March 2026 marked</figcaption>
-        <div class="chart" id="contrib-chart" role="img" aria-label="Bar chart of each indicator's points in the latest stress score, with March 2026 marked. Exchange rate is the largest at about 21 points."></div>
-      </figure>
-    </div>
-    <div class="case-body thin">
-      <aside class="side wide">
-        <ol class="pipe"><li>CBN, World Bank, Brent</li><li>Python</li><li>Dated backups</li><li>Normalise</li><li>Weighted index</li><li>Fabric + Power BI</li></ol>
-        <p class="honest">An analytical monitor, not financial advice. The repo documents every source, bound and weight.</p>
-        <div class="repos">
-          <a class="repo" href="https://github.com/Elijjjaaaahhhhh/nigeria-macro-tracker" target="_blank" rel="noopener">The pipeline ↗</a>
-          <a class="repo" href="https://app.powerbi.com/links/6r1cIiVavp?ctid=72ca12ad-1c5b-400e-a56e-de2f46920121&amp;pbi_source=linkShare" target="_blank" rel="noopener">The Power BI report ↗</a>
-        </div>
-      </aside>
-    </div>
-    <div class="shots" id="macro-shots">
-      <button class="shot" data-full="assets/macro-01.png" data-cap="Nigeria Macro Tracker: command centre with the latest stress score and every indicator"><img src="assets/macro-01.png" alt="Power BI page: stress score gauge, indicator cards and the stress index since 2020" loading="lazy"><span>Command centre</span></button>
-      <button class="shot" data-full="assets/macro-02.png" data-cap="Nigeria Macro Tracker: exchange rate, policy rate and FX pass-through to inflation"><img src="assets/macro-02.png" alt="Power BI page: naira exchange rate, monetary policy rate and FX versus inflation" loading="lazy"><span>FX and monetary policy</span></button>
-      <button class="shot" data-full="assets/macro-03.png" data-cap="Nigeria Macro Tracker: oil, reserves and fiscal signals"><img src="assets/macro-03.png" alt="Power BI page: oil price, external reserves and fiscal indicators" loading="lazy"><span>Oil, reserves and fiscal</span></button>
-    </div>
-  </article>
-
-  <!-- Amazing Grace -->
-  <article class="case wrap" id="retail">
-    <div class="case-top">
-      <div class="case-id">
-        <p class="kick"><span>C</span> Retail BI · SQL Server · DAX</p>
-        <h3>Amazing Grace Retail BI</h3>
-        <div class="giant">26<sup>%</sup></div>
-        <p class="claim" id="dots-claim"><b>of the year's sales came in one month.</b> November carried the store.</p>
-        <div class="toggle" role="group" aria-label="Arrange the dots">
-          <button type="button" class="on" data-mode="0">By month</button>
-          <button type="button" data-mode="1">Who paid</button>
-        </div>
-      </div>
-      <figure class="fig dots-fig">
-        <figcaption id="dots-cap">Monthly revenue, FY2025 · each dot is ₦250K of sales</figcaption>
-        <div class="dots" id="dots" role="img" aria-label="Dot chart of FY2025 revenue. Each dot is 250 thousand naira. November is the tallest column at 106 million naira, about a quarter of the year. Rearranged, 41.6 percent of the dots are walk-in sales with no customer record."><canvas></canvas></div>
-        <p class="key" id="dots-key"><span><i class="k-red"></i>November, ₦106M</span><span><i class="k-ink"></i>Every other month</span></p>
-      </figure>
-    </div>
-    <ul class="facts">
-      <li><b>₦413M</b><span>FY2025 revenue modelled</span></li>
-      <li><b>22</b><span>tables in a star schema</span></li>
-      <li><b>5</b><span>report pages, each stating one finding</span></li>
-    </ul>
-    <div class="case-body">
-      <div class="prose">
-        <p>A thrift store in Lagos, a year of transactions, and a simple question: where does the money actually come from? I designed the SQL Server database, cleaned it in Power Query and built the model and report in Power BI, with separate views for the owner and for investors.</p>
-        <p>In December 2026 I rebuilt the report from the raw data and checked every headline number against it. That caught two things: an earlier "sales periods cut revenue 34%" claim that counted closed Sundays as sale days (per open day the gap is about 2%), and 737 sales logged to an assistant after their leaving date.</p>
-      </div>
-      <aside class="side">
-        <p class="label">How it's built</p>
-        <ol class="pipe"><li>SQL Server</li><li>Power Query</li><li>Star schema</li><li>30+ DAX measures</li><li>Owner and investor views</li></ol>
-        <p class="honest">Built on a realistic sample dataset. Customer, staff and supplier names are fictional.</p>
-        <a class="repo" href="https://github.com/Elijjjaaaahhhhh/amazing-grace-thrift-store-analytics" target="_blank" rel="noopener">The model and every page ↗</a>
-      </aside>
-    </div>
-    <div class="shots">
-      <button class="shot" data-full="assets/ag-01-seasonality.png" data-cap="Amazing Grace: November brought in a quarter of the year"><img src="assets/ag-01-seasonality.png" alt="Report page: monthly revenue with November highlighted, and revenue per open day by weekday" loading="lazy"><span>Seasonality</span></button>
-      <button class="shot" data-full="assets/ag-02-customers.png" data-cap="Amazing Grace: shoppers without a customer record pay 9% more per visit"><img src="assets/ag-02-customers.png" alt="Report page: discount, customer type and payment mix" loading="lazy"><span>Customers</span></button>
-      <button class="shot" data-full="assets/ag-03-suppliers.png" data-cap="Amazing Grace: every supplier sends about the same share of bad stock"><img src="assets/ag-03-suppliers.png" alt="Report page: unsellable stock and reliability by supplier" loading="lazy"><span>Suppliers</span></button>
-    </div>
-  </article>
+  <ol class="rows">
+    <li><a class="row" href="/work/supplyguard" data-label="SupplyGuard" data-img="/assets/sg-02.png">
+      <span class="r-no">01</span><span class="r-name">SupplyGuard<small>Forecasting · Data engineering · Power BI</small></span><span class="r-num">7.6%</span><span class="r-go" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="row" href="/work/macro-tracker" data-label="Nigeria Macro Tracker" data-img="/assets/macro-01.png">
+      <span class="r-no">02</span><span class="r-name">Nigeria Macro Tracker<small>Automation · Microsoft Fabric · Power BI</small></span><span class="r-num"><span data-live="score">49.17</span></span><span class="r-go" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="row" href="/work/amazing-grace" data-label="Amazing Grace Retail BI" data-img="/assets/ag-01-seasonality.png">
+      <span class="r-no">03</span><span class="r-name">Amazing Grace Retail BI<small>Retail BI · SQL Server · DAX</small></span><span class="r-num">26%</span><span class="r-go" aria-hidden="true">→</span>
+    </a></li>
+  </ol>
+  <a class="all-work" href="/work" data-label="Work">All the work, side by side →</a>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="sec-no">03</span>
-      <h2>About <em>me</em></h2>
-    </header>
-    <div class="about-grid">
-      <div class="about-copy">
-        <img class="portrait" src="assets/chidera-portrait.jpg" alt="Portrait of Chidera Ibeh" loading="lazy">
-        <p class="big">I'm Chidera. I also go by Elijah.</p>
-        <p>I studied Computer Science at Covenant University (4.12 / 5.0, Second Class Upper), which is probably why I'm comfortable moving between a business question, a SQL query and a Python script in the same hour.</p>
-        <p>What I enjoy most is finding the exact point where an answer stops being trustworthy: a join that quietly duplicates rows, a definition two teams read differently, a model peeking at information it wouldn't have in real life. Then fixing the path, not just the chart.</p>
-        <blockquote>The chart is the last ten percent. Start with the decision, get the grain right, beat a simple baseline, then design for Monday morning.</blockquote>
-      </div>
-      <div>
-        <figure class="fig">
-          <figcaption>Work and study, 2024 to now</figcaption>
-          <div class="chart" id="timeline" role="img" aria-label="Timeline: BSc Computer Science at Covenant University finished October 2024. PwC Nigeria IT intern November 2024 to February 2025. NYSC data and IT posting at a local government office, July 2025 to April 2026. CredPal BI analyst May 2026 to present."></div>
-        </figure>
-        <dl class="kit">
-          <div><dt>Build</dt><dd>SQL · PostgreSQL · SQL Server · MySQL · Microsoft Fabric · Python · pandas · ETL/ELT · GitHub Actions</dd></div>
-          <div><dt>Model</dt><dd>scikit-learn · forecasting · logistic PD models · calibration · temporal validation · feature engineering</dd></div>
-          <div><dt>Show</dt><dd>Power BI · DAX · Power Query · Metabase · semantic models · KPI frameworks</dd></div>
-          <div><dt>Work with people</dt><dd>Requirements · metric contracts · analyst review · documentation · Engineering handoff</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="certs-block" id="certifications">
-      <h3>Certifications</h3>
-      <ul class="ms">
-        <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/ElijahIbeh-1354/EBA1066B4443A1B?sharingId=F1D6E89A02904EFA" target="_blank" rel="noopener"><b>DP-600</b><span>Fabric Analytics Engineer Associate</span><small>Microsoft · Nov 2026 ↗</small></a></li>
-        <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/ElijahIbeh-1354/911E2B7150404F44?sharingId=F1D6E89A02904EFA" target="_blank" rel="noopener"><b>DP-700</b><span>Fabric Data Engineer Associate</span><small>Microsoft · Dec 2026 ↗</small></a></li>
-        <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/ElijahIbeh-1354/83C6ECEF50C6B472?sharingId=F1D6E89A02904EFA" target="_blank" rel="noopener"><b>AI-300</b><span>Machine Learning Operations Engineer Associate</span><small>Microsoft · Sep 2026 ↗</small></a></li>
-      </ul>
-      <ul class="other">
-        <li><span>IBM · Coursera</span><a href="https://www.coursera.org/account/accomplishments/specialization/Q2MIU3W6KKH5" target="_blank" rel="noopener">Business Intelligence (BI) Analyst Professional Certificate ↗</a><span>Jan 2026</span></li>
-        <li><span>Microsoft · Coursera</span><a href="https://www.coursera.org/account/accomplishments/specialization/8Y9PIALCR76Z" target="_blank" rel="noopener">Power BI Data Analyst Professional Certificate ↗</a><span>Mar 2026</span></li>
-        <li><span>DataCamp</span><a href="https://www.datacamp.com/certificate/DAA0015991904475" target="_blank" rel="noopener">Data Analyst Associate ↗</a><span>Feb 2026</span></li>
-      </ul>
-    </div>
-  </div>
+<section class="home-now">
+  <a class="wrap hn-in" href="/credpal" data-label="CredPal">
+    <span class="sec-no">02 · Now</span>
+    <span class="hn-h">BI Analyst at <em>CredPal</em></span>
+    <span class="hn-stats"><span><b>Gate&nbsp;1</b>credit model upgrade</span><span><b>100K+</b>users in my dashboard</span><span><b class="red">79%</b>faster cohort query</span></span>
+    <span class="hn-go">Inside the role <i aria-hidden="true">→</i></span>
+  </a>
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <span class="sec-no">04</span>
-    <h2>Got a question your data should be <em>answering?</em></h2>
-    <p>I'm open to BI and analytics engineering roles, and always happy to talk through a messy dataset.</p>
-    <div class="mail-row">
-      <a class="mail" href="mailto:elichidera@gmail.com">elichidera@gmail.com</a>
-      <button class="copy" type="button" id="copy-email">Copy</button>
-    </div>
-    <ul class="elsewhere">
-      <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-      <li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li>
-      <li><a href="assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
-    </ul>
-  </div>
-</section>
+<a class="next-page wrap" href="/about" data-label="About me">
+  <small>03 · Next</small><span class="np-t">About me</span><span class="np-a" aria-hidden="true">→</span>
+</a>
+
 </main>
-
-<footer class="foot wrap">
-  <p>© 2026 Chidera Elijah Ibeh · Lagos, Nigeria</p>
-  <p>Every chart is drawn from the projects' own data · Updated December 2026</p>
+<footer class="site-foot">
+  <div class="wrap sf-grid">
+    <div class="sf-cta">
+      <p class="label">Say hello</p>
+      <a class="sf-mail" href="mailto:elichidera@gmail.com">elichidera@gmail.com</a>
+    </div>
+    <ul class="sf-nav">
+      <li><a href="/" data-label="Home">Home</a></li><li><a href="/work" data-label="Work">Work</a></li><li><a href="/credpal" data-label="CredPal">CredPal</a></li><li><a href="/about" data-label="About">About</a></li><li><a href="/contact" data-label="Contact">Contact</a></li>
+    </ul>
+    <ul class="sf-nav">
+      <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
+    </ul>
+  </div>
+  <div class="foot wrap">
+    <p>© 2026 Chidera Elijah Ibeh · Lagos, Nigeria</p>
+    <p>Every chart is drawn from the projects' own data · Updated December 2026</p>
+  </div>
 </footer>
-
 <dialog class="lightbox" id="lightbox">
   <button class="lb-close" type="button" aria-label="Close">Close ×</button>
   <img id="lb-img" alt="">
   <p id="lb-cap"></p>
 </dialog>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<img class="peek" id="peek" alt="" aria-hidden="true">
+<script src="/data.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>

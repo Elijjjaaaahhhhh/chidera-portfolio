@@ -24,6 +24,7 @@ const hideTip = () => tip.classList.remove('show');
 
 /* ---------- stress index: the giant number follows your cursor ---------- */
 function setReading(i) {
+  if (!$('#stress-read')) return;
   const [d, v] = D.stress[i];
   const [b, r] = band(v);
   $('#stress-read').innerHTML = `<span>${v.toFixed(2)}</span>`;
@@ -262,7 +263,7 @@ fetch('https://raw.githubusercontent.com/Elijjjaaaahhhhh/nigeria-macro-tracker/m
     const lastRow = rows[rows.length - 1];
     D.contrib = names.map(([n, k]) => [n, +lastRow[col(k)] || 0]);
     setLive();
-    ['stress-chart', 'contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b.classList.contains('in')) finish(b); });
+    ['stress-chart', 'contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b && b.classList.contains('in')) finish(b); });
   }).catch(() => {});
 
 const io = new IntersectionObserver(es => es.forEach(en => {
@@ -281,9 +282,6 @@ addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidt
 }, 150); });
 
 /* ---------- nav highlight ---------- */
-const navs = Object.fromEntries($$('.top nav a').map(a => [a.getAttribute('href').slice(1), a]));
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Object.values(navs).forEach(a => a.classList.remove('on')); navs[e.target.id]?.classList.add('on'); moveInd(navs[e.target.id]); } else if (e.target.id === 'now' && e.boundingClientRect.top > 0) { Object.values(navs).forEach(a => a.classList.remove('on')); moveInd(null); } }), {rootMargin:'-45% 0px -50% 0px'});
-['now', 'work', 'about', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) sio.observe(s); });
 
 /* ---------- lightbox ---------- */
 const lb = $('#lightbox');
@@ -326,16 +324,73 @@ function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   prog.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
   bar.classList.toggle('compact', y > 40);
-  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open);
+  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open && !document.body.classList.contains('menu-on'));
   lastY = y; ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
 onScroll();
 
 /* ---------- copy email ---------- */
-$('#copy-email').addEventListener('click', async e => {
+$('#copy-email') && $('#copy-email').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText('elichidera@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select the address to copy'; }
   setTimeout(() => b.textContent = 'Copy', 2200);
 });
+
+/* ---------- nav pill: sits on the current page, follows the mouse ---------- */
+const here = $('.top nav a.on');
+const settle = () => { $$('.top nav a').forEach(a => a.classList.remove('hov')); moveInd(here); };
+$$('.top nav a').forEach(a => a.addEventListener('mouseenter', () => { $$('.top nav a').forEach(x => x.classList.toggle('hov', x === a)); moveInd(a); }));
+nav.addEventListener('mouseleave', settle);
+if (here) { ind.style.transition = 'none'; moveInd(here); requestAnimationFrame(() => requestAnimationFrame(() => ind.style.transition = '')); }
+document.fonts && document.fonts.ready.then(() => { if (!nav.matches(':hover')) moveInd(here); });
+
+/* ---------- phone menu ---------- */
+const mbtn = $('#menu-btn'), menu = $('#menu');
+function setMenu(open) {
+  mbtn.setAttribute('aria-expanded', open); document.body.classList.toggle('menu-on', open);
+  if (open) { menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open'))); }
+  else { menu.classList.remove('open'); setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 300); }
+}
+mbtn && mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-on')) setMenu(false); });
+
+/* ---------- page transitions: a red curtain with the next page's name ---------- */
+const H = document.documentElement, ctitle = $('.curtain .c-title');
+const NAMES = {'/':'Home','/work':'Work','/credpal':'CredPal','/about':'About','/contact':'Contact',
+  '/work/supplyguard':'SupplyGuard','/work/macro-tracker':'Macro Tracker','/work/amazing-grace':'Amazing Grace'};
+const clean = p => (p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1')) || '/';
+if (H.classList.contains('arriving')) {
+  try { sessionStorage.removeItem('curtain'); } catch {}
+  requestAnimationFrame(() => requestAnimationFrame(() => { H.classList.add('arrived'); H.classList.remove('arriving');
+    setTimeout(() => H.classList.remove('arrived'), 900); }));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target === '_blank' || a.hasAttribute('download')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || /\.(pdf|png|jpe?g|svg)$/i.test(u.pathname)) return;
+  if (clean(u.pathname) === clean(location.pathname)) { if (!u.hash) { e.preventDefault(); scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); if (document.body.classList.contains('menu-on')) setMenu(false); } return; }
+  e.preventDefault();
+  const label = a.dataset.label || NAMES[clean(u.pathname)] || '';
+  if (reduce) { location.href = u.href; return; }
+  ctitle.textContent = label;
+  try { sessionStorage.setItem('curtain', label); } catch {}
+  H.classList.add('leaving');
+  setTimeout(() => { location.href = u.href; }, 560);
+});
+addEventListener('pageshow', e => { if (e.persisted) { H.classList.remove('leaving', 'arriving', 'arrived'); try { sessionStorage.removeItem('curtain'); } catch {} if (menu) setMenu(false); } });
+
+/* ---------- home: a peek at each project follows the cursor ---------- */
+const peek = $('#peek');
+if (peek && matchMedia('(hover:hover)').matches) {
+  let px = 0, py = 0, tx = 0, ty = 0, on = false, rafP = null;
+  const loop = () => { px += (tx - px) * .16; py += (ty - py) * .16; peek.style.left = px + 'px'; peek.style.top = py + 'px'; rafP = on || Math.abs(tx - px) > .5 ? requestAnimationFrame(loop) : null; };
+  $$('.row[data-img]').forEach(r => {
+    r.addEventListener('mouseenter', e => { peek.src = r.dataset.img; on = true; if (!rafP) { px = tx = e.clientX + 200; py = ty = e.clientY; rafP = requestAnimationFrame(loop); } peek.classList.add('show'); });
+    r.addEventListener('mousemove', e => { tx = e.clientX + Math.min(260, innerWidth * .18); ty = e.clientY; });
+    r.addEventListener('mouseleave', () => { on = false; peek.classList.remove('show'); });
+  });
+}
 })();

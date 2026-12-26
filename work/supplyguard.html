@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyGuard · Ibeh Chidera Elijah Portfolio</title>
+<meta name="description" content="7.6% less forecast error than the best baseline, turned into a funded order.">
+<meta property="og:title" content="SupplyGuard · Ibeh Chidera Elijah Portfolio">
+<meta property="og:description" content="7.6% less forecast error than the best baseline, turned into a funded order.">
+<meta name="theme-color" content="#F3F1EC">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;if(sessionStorage.getItem("curtain"))document.documentElement.classList.add("arriving")}catch(e){}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="/work/supplyguard">
+<div class="curtain" aria-hidden="true"><span class="c-dot"></span><span class="c-title"></span></div>
+<script>try{var c=sessionStorage.getItem("curtain");if(c)document.querySelector(".c-title").textContent=c}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top" id="topbar">
+  <a class="mark" href="/" data-label="Home" aria-label="Chidera Elijah Ibeh, home">
+    <span class="mono" aria-hidden="true"><b>c</b><b class="i">i<i class="stem"></i></b><i class="dot"></i></span>
+    <span class="who">Chidera Elijah Ibeh</span>
+  </a>
+  <div class="ticker" aria-live="off">
+    <i class="pulse"></i>
+    <span class="tick-win"><span class="tick-reel" id="tick-reel">
+      <span>BI Analyst at CredPal · Lagos <b id="clock">--:--</b></span>
+      <span>NG stress index <b data-live="score">49.17</b> · <span data-live="month">December 2026</span></span>
+      <span>Microsoft Certified <b>DP-600 · DP-700 · AI-300</b></span>
+      <span>Open to BI and analytics engineering roles</span>
+    </span></span>
+  </div>
+  <nav aria-label="Main" id="nav"><a href="/work" data-label="Work" class="on" aria-current="page">Work</a><a href="/credpal" data-label="CredPal">CredPal</a><a href="/about" data-label="About">About</a><a href="/contact" data-label="Contact">Contact</a><i class="nav-ind" aria-hidden="true"></i></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><i class="orb"></i></button>
+  <a class="cv" href="/assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-open">Menu</span><span class="mb-close">Close</span><i></i></button>
+  <i class="progress" id="progress" aria-hidden="true"></i>
+</header>
+<div class="menu" id="menu" hidden>
+  <ol><li><a href="/work" data-label="Work"><small>01</small>Work</a></li><li><a href="/credpal" data-label="CredPal"><small>02</small>CredPal</a></li><li><a href="/about" data-label="About"><small>03</small>About</a></li><li><a href="/contact" data-label="Contact"><small>04</small>Contact</a></li></ol>
+  <div class="menu-foot"><a href="mailto:elichidera@gmail.com">elichidera@gmail.com</a><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></div>
+</div>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/work" data-label="Work">Work</a><span>/</span><b>01 SupplyGuard</b></nav>
+<div class="work case-page">
+  <article class="case wrap" id="supplyguard">
+    <div class="case-top">
+      <div class="case-id">
+        <p class="kick"><span>01</span> Forecasting · Data engineering · Power BI</p>
+        <h1>SupplyGuard</h1>
+        <div class="giant">7.6<sup>%</sup></div>
+        <p class="claim"><b>less forecast error than the best baseline,</b> then turned into a funded order.</p>
+      </div>
+      <figure class="fig">
+        <figcaption>Next-day forecast error on the holdout set · MAE, lower is better</figcaption>
+        <div class="chart" id="mae-chart" role="img" aria-label="Bar chart of mean absolute error. Previous day 0.5041, same weekday 0.4991, seven-day rolling mean 0.4129, SupplyGuard model 0.3815, which is 7.6 percent lower than the rolling baseline."></div>
+      </figure>
+    </div>
+    <ul class="facts">
+      <li><b>4.5M</b><span>retail rows in a PostgreSQL warehouse</span></li>
+      <li><b>350K</b><span>held-out rows the model never saw</span></li>
+      <li><b>8</b><span>page Power BI control tower</span></li>
+    </ul>
+    <div class="case-body">
+      <div class="prose">
+        <p>Planners don't buy forecasts, they buy stock. So the prediction runs all the way to an order, weighing stock on hand, lead times, supplier reliability and a budget that can't fund everything.</p>
+        <p>Underneath is a layered warehouse (raw, staging, core, feature, mart) loaded from 4.5 million real retail rows. The gradient-boosting model was tested strictly forward in time, and I dropped the weather features when they made validation worse.</p>
+      </div>
+      <aside class="side">
+        <p class="label">How it's built</p>
+        <ol class="pipe"><li>Parquet</li><li>Raw</li><li>Staging</li><li>Core</li><li>Features</li><li>Forecast</li><li>Order logic</li><li>Power BI</li></ol>
+        <p class="honest">Demand data is real (FreshRetailNet-50K). Stock, supplier and budget inputs are simulated for 1,000 store-product series, so the orders are a working prototype, not claimed savings.</p>
+        <a class="repo" href="https://github.com/Elijjjaaaahhhhh/supplyguard" target="_blank" rel="noopener">Code and write-up ↗</a>
+      </aside>
+    </div>
+    <div class="shots two">
+      <button class="shot" data-full="/assets/sg-01.png" data-cap="SupplyGuard: observed history, next-day forecast and its lineage"><img src="/assets/sg-01.png" alt="Power BI page with sales history and a dated forecast" loading="lazy"><span>History and forecast</span></button>
+      <button class="shot" data-full="/assets/sg-02.png" data-cap="SupplyGuard: inventory risk, the feasible order, and the funded action"><img src="/assets/sg-02.png" alt="Power BI page showing inventory risk and a funded reorder decision" loading="lazy"><span>Risk to action</span></button>
+    </div>
+  </article>
+</div>
+<nav class="pager wrap" aria-label="More projects">
+  <a class="pg-prev" href="/work/amazing-grace" data-label="Amazing Grace Retail BI"><small>← Previous</small><b>Amazing Grace Retail BI</b></a>
+  <a class="pg-next" href="/work/macro-tracker" data-label="Nigeria Macro Tracker"><small>Next project</small><b>Nigeria Macro Tracker</b><span class="np-a" aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap sf-grid">
+    <div class="sf-cta">
+      <p class="label">Say hello</p>
+      <a class="sf-mail" href="mailto:elichidera@gmail.com">elichidera@gmail.com</a>
+    </div>
+    <ul class="sf-nav">
+      <li><a href="/" data-label="Home">Home</a></li><li><a href="/work" data-label="Work">Work</a></li><li><a href="/credpal" data-label="CredPal">CredPal</a></li><li><a href="/about" data-label="About">About</a></li><li><a href="/contact" data-label="Contact">Contact</a></li>
+    </ul>
+    <ul class="sf-nav">
+      <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
+    </ul>
+  </div>
+  <div class="foot wrap">
+    <p>© 2026 Chidera Elijah Ibeh · Lagos, Nigeria</p>
+    <p>Every chart is drawn from the projects' own data · Updated December 2026</p>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightbox">
+  <button class="lb-close" type="button" aria-label="Close">Close ×</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<img class="peek" id="peek" alt="" aria-hidden="true">
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigeria Macro Tracker · Ibeh Chidera Elijah Portfolio</title>
+<meta name="description" content="Six economic signals folded into one stress score that refreshes itself every Monday.">
+<meta property="og:title" content="Nigeria Macro Tracker · Ibeh Chidera Elijah Portfolio">
+<meta property="og:description" content="Six economic signals folded into one stress score that refreshes itself every Monday.">
+<meta name="theme-color" content="#F3F1EC">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;if(sessionStorage.getItem("curtain"))document.documentElement.classList.add("arriving")}catch(e){}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="/work/macro-tracker">
+<div class="curtain" aria-hidden="true"><span class="c-dot"></span><span class="c-title"></span></div>
+<script>try{var c=sessionStorage.getItem("curtain");if(c)document.querySelector(".c-title").textContent=c}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top" id="topbar">
+  <a class="mark" href="/" data-label="Home" aria-label="Chidera Elijah Ibeh, home">
+    <span class="mono" aria-hidden="true"><b>c</b><b class="i">i<i class="stem"></i></b><i class="dot"></i></span>
+    <span class="who">Chidera Elijah Ibeh</span>
+  </a>
+  <div class="ticker" aria-live="off">
+    <i class="pulse"></i>
+    <span class="tick-win"><span class="tick-reel" id="tick-reel">
+      <span>BI Analyst at CredPal · Lagos <b id="clock">--:--</b></span>
+      <span>NG stress index <b data-live="score">49.17</b> · <span data-live="month">December 2026</span></span>
+      <span>Microsoft Certified <b>DP-600 · DP-700 · AI-300</b></span>
+      <span>Open to BI and analytics engineering roles</span>
+    </span></span>
+  </div>
+  <nav aria-label="Main" id="nav"><a href="/work" data-label="Work" class="on" aria-current="page">Work</a><a href="/credpal" data-label="CredPal">CredPal</a><a href="/about" data-label="About">About</a><a href="/contact" data-label="Contact">Contact</a><i class="nav-ind" aria-hidden="true"></i></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><i class="orb"></i></button>
+  <a class="cv" href="/assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-open">Menu</span><span class="mb-close">Close</span><i></i></button>
+  <i class="progress" id="progress" aria-hidden="true"></i>
+</header>
+<div class="menu" id="menu" hidden>
+  <ol><li><a href="/work" data-label="Work"><small>01</small>Work</a></li><li><a href="/credpal" data-label="CredPal"><small>02</small>CredPal</a></li><li><a href="/about" data-label="About"><small>03</small>About</a></li><li><a href="/contact" data-label="Contact"><small>04</small>Contact</a></li></ol>
+  <div class="menu-foot"><a href="mailto:elichidera@gmail.com">elichidera@gmail.com</a><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></div>
+</div>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/work" data-label="Work">Work</a><span>/</span><b>02 Nigeria Macro Tracker</b></nav>
+<div class="work case-page">
+  <article class="case wrap" id="macro">
+    <div class="case-top stack">
+      <div class="case-id row">
+        <div>
+          <p class="kick"><span>02</span> Automation · Microsoft Fabric · Power BI</p>
+          <h1>Nigeria Macro Tracker</h1>
+          <p class="claim">Six signals that never agree, folded into <b>one score that refreshes every Monday.</b></p>
+        </div>
+        <div class="live-read">
+          <p class="label"><i class="pulse"></i>Latest reading · <span data-live="month">December 2026</span></p>
+          <div class="giant" id="stress-read"><span data-live="score">49.17</span></div>
+          <p class="band" id="stress-band">Amber band, 34 to 66</p>
+        </div>
+      </div>
+      <figure class="fig">
+        <figcaption>Nigeria economic stress index, monthly, Dec 2016 to now · hover or drag to read any month</figcaption>
+        <div class="chart" id="stress-chart" role="img" aria-label="Line chart of Nigeria's economic stress index from 2016 to 2026. It peaked at 78.27 in November 2024 and reads 49.17 in December 2026."></div>
+      </figure>
+    </div>
+    <ul class="facts">
+      <li><b>6</b><span>weighted indicators from CBN, World Bank and market data</span></li>
+      <li><b>52</b><span>automatic refreshes a year via GitHub Actions</span></li>
+      <li><b><span data-live="fxshare">42%</span></b><span>of today's score comes from the naira alone</span></li>
+    </ul>
+    <div class="case-body">
+      <div class="prose">
+        <p>One 0 to 100 score for how much pressure Nigeria's economy is under. It weighs the naira exchange rate and inflation (25% each), oil price (20%), reserves (15%), the policy rate (10%) and remittances (5%). Under 34 is green, over 66 is red.</p>
+        <p>I shipped the pipeline on 12 March 2026, and GitHub Actions has refreshed it every Monday since. The headline has barely moved. The mix has: inflation, the policy rate and reserves eased while oil added pressure. A single number hides that, so the bars show the parts.</p>
+      </div>
+      <figure class="fig">
+        <figcaption>Points per indicator in the <span data-live="month">December 2026</span> score, with March 2026 marked</figcaption>
+        <div class="chart" id="contrib-chart" role="img" aria-label="Bar chart of each indicator's points in the latest stress score, with March 2026 marked. Exchange rate is the largest at about 21 points."></div>
+      </figure>
+    </div>
+    <div class="case-body thin">
+      <aside class="side wide">
+        <ol class="pipe"><li>CBN, World Bank, Brent</li><li>Python</li><li>Dated backups</li><li>Normalise</li><li>Weighted index</li><li>Fabric + Power BI</li></ol>
+        <p class="honest">An analytical monitor, not financial advice. The repo documents every source, bound and weight.</p>
+        <div class="repos">
+          <a class="repo" href="https://github.com/Elijjjaaaahhhhh/nigeria-macro-tracker" target="_blank" rel="noopener">The pipeline ↗</a>
+          <a class="repo" href="https://app.powerbi.com/links/6r1cIiVavp?ctid=72ca12ad-1c5b-400e-a56e-de2f46920121&amp;pbi_source=linkShare" target="_blank" rel="noopener">The Power BI report ↗</a>
+        </div>
+      </aside>
+    </div>
+    <div class="shots" id="macro-shots">
+      <button class="shot" data-full="/assets/macro-01.png" data-cap="Nigeria Macro Tracker: command centre with the latest stress score and every indicator"><img src="/assets/macro-01.png" alt="Power BI page: stress score gauge, indicator cards and the stress index since 2020" loading="lazy"><span>Command centre</span></button>
+      <button class="shot" data-full="/assets/macro-02.png" data-cap="Nigeria Macro Tracker: exchange rate, policy rate and FX pass-through to inflation"><img src="/assets/macro-02.png" alt="Power BI page: naira exchange rate, monetary policy rate and FX versus inflation" loading="lazy"><span>FX and monetary policy</span></button>
+      <button class="shot" data-full="/assets/macro-03.png" data-cap="Nigeria Macro Tracker: oil, reserves and fiscal signals"><img src="/assets/macro-03.png" alt="Power BI page: oil price, external reserves and fiscal indicators" loading="lazy"><span>Oil, reserves and fiscal</span></button>
+    </div>
+  </article>
+</div>
+<nav class="pager wrap" aria-label="More projects">
+  <a class="pg-prev" href="/work/supplyguard" data-label="SupplyGuard"><small>← Previous</small><b>SupplyGuard</b></a>
+  <a class="pg-next" href="/work/amazing-grace" data-label="Amazing Grace Retail BI"><small>Next project</small><b>Amazing Grace Retail BI</b><span class="np-a" aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap sf-grid">
+    <div class="sf-cta">
+      <p class="label">Say hello</p>
+      <a class="sf-mail" href="mailto:elichidera@gmail.com">elichidera@gmail.com</a>
+    </div>
+    <ul class="sf-nav">
+      <li><a href="/" data-label="Home">Home</a></li><li><a href="/work" data-label="Work">Work</a></li><li><a href="/credpal" data-label="CredPal">CredPal</a></li><li><a href="/about" data-label="About">About</a></li><li><a href="/contact" data-label="Contact">Contact</a></li>
+    </ul>
+    <ul class="sf-nav">
+      <li><a href="https://www.linkedin.com/in/elijah-ibeh" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/Elijjjaaaahhhhh" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="/assets/chidera-ibeh-cv.pdf" download>CV ↓</a></li>
+    </ul>
+  </div>
+  <div class="foot wrap">
+    <p>© 2026 Chidera Elijah Ibeh · Lagos, Nigeria</p>
+    <p>Every chart is drawn from the projects' own data · Updated December 2026</p>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightbox">
+  <button class="lb-close" type="button" aria-label="Close">Close ×</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<img class="peek" id="peek" alt="" aria-hidden="true">
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
