@@ -4,8 +4,9 @@ const D = window.PORTFOLIO_DATA;
 const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const C = {ink:css('--ink'), ink2:css('--ink-2'), ink3:css('--ink-3'), ink4:css('--ink-4'), rule:css('--rule'),
-  paper:css('--paper'), paper2:css('--paper-2'), red:css('--red'), redInk:css('--red-ink')};
+const readC = () => ({ink:css('--ink'), ink2:css('--ink-2'), ink3:css('--ink-3'), ink4:css('--ink-4'), rule:css('--rule'),
+  paper:css('--paper'), paper2:css('--paper-2'), red:css('--red'), redInk:css('--red-ink')});
+const C = readC();
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -214,6 +215,7 @@ const Dots = (() => {
   return {
     start() { started = true; if (reduce) { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); } kick(); },
     set(m) { if (m === mode) return; mode = m; setTargets(true); kick(); },
+    repaint() { kick(); },
     resize() { size(); setTargets(false); if (started) { P.forEach(p => { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }); kick(); } }
   };
 })();
@@ -280,7 +282,7 @@ addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidt
 
 /* ---------- nav highlight ---------- */
 const navs = Object.fromEntries($$('.top nav a').map(a => [a.getAttribute('href').slice(1), a]));
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Object.values(navs).forEach(a => a.classList.remove('on')); navs[e.target.id]?.classList.add('on'); } }), {rootMargin:'-45% 0px -50% 0px'});
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Object.values(navs).forEach(a => a.classList.remove('on')); navs[e.target.id]?.classList.add('on'); moveInd(navs[e.target.id]); } else if (e.target.id === 'now' && e.boundingClientRect.top > 0) { Object.values(navs).forEach(a => a.classList.remove('on')); moveInd(null); } }), {rootMargin:'-45% 0px -50% 0px'});
 ['now', 'work', 'about', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) sio.observe(s); });
 
 /* ---------- lightbox ---------- */
@@ -288,6 +290,47 @@ const lb = $('#lightbox');
 document.addEventListener('click', e => { const b = e.target.closest('.shot'); if (!b) return; $('#lb-img').src = b.dataset.full; $('#lb-img').alt = b.dataset.cap; $('#lb-cap').textContent = b.dataset.cap; lb.showModal(); });
 $('.lb-close').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+
+/* ---------- theme ---------- */
+const root = document.documentElement, tbtn = $('#theme');
+const setThemeLabel = () => tbtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+setThemeLabel();
+tbtn.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#111111' : '#F3F1EC');
+  setThemeLabel();
+  setTimeout(() => {
+    Object.assign(C, readC());
+    Object.entries(drawers).forEach(([id, f]) => { f(); const b = document.getElementById(id); if (b && b.classList.contains('in')) finish(b); });
+    setReading(D.stress.length - 1);
+    Dots && Dots.repaint();
+  }, 30);
+});
+
+/* ---------- top bar: clock, rotating ticker, sliding nav, progress, hide on scroll ---------- */
+const clock = $('#clock');
+const tickClock = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', {timeZone:'Africa/Lagos', hour:'2-digit', minute:'2-digit'}) + ' WAT'; };
+tickClock(); setInterval(tickClock, 20000);
+const reel = $('#tick-reel');
+if (reel && !reduce) { let k = 0; const n = reel.children.length; setInterval(() => { k = (k + 1) % n; reel.style.transform = `translateY(${-18 * k}px)`; }, 3800); }
+const nav = $('#nav'), ind = nav.querySelector('.nav-ind');
+function moveInd(a) {
+  if (!a) { ind.style.opacity = 0; return; }
+  ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+}
+const bar = $('#topbar'), prog = $('#progress');
+let lastY = scrollY, ticking = false;
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+  bar.classList.toggle('compact', y > 40);
+  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open);
+  lastY = y; ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
 
 /* ---------- copy email ---------- */
 $('#copy-email').addEventListener('click', async e => {

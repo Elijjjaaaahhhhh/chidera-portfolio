@@ -9,6 +9,7 @@
 <meta property="og:title" content="Chidera Elijah Ibeh · Business Intelligence Analyst">
 <meta property="og:description" content="SQL, pipelines, forecasting and Power BI. Data, made obvious.">
 <meta name="theme-color" content="#F3F1EC">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +20,27 @@
 <a class="skip" href="#work">Skip to the work</a>
 <div class="grid-bg" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="name" href="#top">Chidera Elijah Ibeh</a>
-  <nav aria-label="Sections">
+<header class="top" id="topbar">
+  <a class="mark" href="#top" aria-label="Chidera Elijah Ibeh, back to top">
+    <span class="mono" aria-hidden="true"><b>c</b><b class="i">i<i class="stem"></i></b><i class="dot"></i></span>
+    <span class="who">Chidera Elijah Ibeh</span>
+  </a>
+  <div class="ticker" aria-live="off">
+    <i class="pulse"></i>
+    <span class="tick-win"><span class="tick-reel" id="tick-reel">
+      <span>BI Analyst at CredPal · Lagos <b id="clock">--:--</b></span>
+      <span>NG stress index <b data-live="score">49.68</b> · <span data-live="month">December 2026</span></span>
+      <span>Microsoft Certified <b>DP-600 · DP-700 · AI-300</b></span>
+      <span>Open to BI and analytics engineering roles</span>
+    </span></span>
+  </div>
+  <nav aria-label="Sections" id="nav">
     <a href="#now">Now</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <i class="nav-ind" aria-hidden="true"></i>
   </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><i class="orb"></i></button>
   <a class="cv" href="assets/chidera-ibeh-cv.pdf" download>CV <span aria-hidden="true">↓</span></a>
+  <i class="progress" id="progress" aria-hidden="true"></i>
 </header>
 
 <main>
@@ -33,10 +49,10 @@
   <p class="eyebrow">Business Intelligence Analyst · Lagos</p>
   <h1><span class="line">Data, made</span> <em>obvious.</em></h1>
   <div class="numbers">
-    <div><span class="n red" data-to="79" data-suf="%">79%</span><p>faster on a full-history cohort query at CredPal</p></div>
-    <div><span class="n" data-to="100" data-suf="K+">100K+</span><p>users in the credit dashboard I own</p></div>
-    <div><span class="n" data-to="7.6" data-dec="1" data-suf="%">7.6%</span><p>better than the best forecast baseline</p></div>
-    <div><span class="n" data-to="6">6</span><p>macro signals folded into one weekly score</p></div>
+    <div><span class="n red" data-to="3">3</span><p>Microsoft certifications in 2026: Fabric analytics, Fabric data engineering and MLOps</p></div>
+    <div><span class="n" data-to="4.5" data-dec="1" data-suf="M">4.5M</span><p>retail rows in a forecasting warehouse I built from scratch</p></div>
+    <div><span class="n" data-to="100" data-suf="K+">100K+</span><p>customers in the credit-risk research base I built at CredPal</p></div>
+    <div><span class="n" data-to="7.6" data-dec="1" data-suf="%">7.6%</span><p>better than the best forecast baseline, on 350K rows the model never saw</p></div>
   </div>
   <div class="hero-foot">
     <p class="lede">I build the whole path: the SQL and pipelines underneath, the models in the middle, and the dashboard someone actually opens on Monday morning.</p>
@@ -58,9 +74,9 @@
     </header>
     <div class="tiles">
       <div class="tile">
-        <span class="t-n">1st</span>
-        <p class="t-h">gate credit model</p>
-        <p>A replacement first-gate credit assessment in Python and SQL: bureau risk, borrowing pressure and policy-based offers, handed to Engineering for sandbox integration.</p>
+        <span class="t-n">Gate&nbsp;1</span>
+        <p class="t-h">credit model upgrade</p>
+        <p>An upgrade to the first gate of CredPal's credit decisioning, built in Python and SQL: bureau risk, borrowing pressure and policy-based offers, handed to Engineering for sandbox integration.</p>
       </div>
       <div class="tile">
         <span class="t-n"><span class="count" data-to="100" data-suf="K+">100K+</span></span>
