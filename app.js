@@ -1,0 +1,341 @@
+'use strict';
+(() => {
+const D = window.PORTFOLIO_DATA;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const readC = () => ({ink:css('--ink'), ink2:css('--ink-2'), ink3:css('--ink-3'), ink4:css('--ink-4'), rule:css('--rule'),
+  paper:css('--paper'), paper2:css('--paper-2'), red:css('--red'), redInk:css('--red-ink')});
+const C = readC();
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, attrs = {}) { const t = el('text', {x, y, ...attrs}, parent); t.textContent = s; return t; }
+function svgFor(box) { box.innerHTML = ''; const w = box.clientWidth, h = box.clientHeight; const svg = el('svg', {viewBox:`0 0 ${w} ${h}`}, box); return {svg, w, h}; }
+function setLen(p) { p.style.setProperty('--len', p.getTotalLength()); }
+const band = v => v >= 67 ? ['Red', 'over 66'] : v >= 34 ? ['Amber', '34 to 66'] : ['Green', 'under 34'];
+const monthName = d => `${MONTHS_LONG[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
+
+const tip = $('#tip');
+const showTip = (x, y, html) => { tip.innerHTML = html; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('show'); };
+const hideTip = () => tip.classList.remove('show');
+
+/* ---------- stress index: the giant number follows your cursor ---------- */
+function setReading(i) {
+  const [d, v] = D.stress[i];
+  const [b, r] = band(v);
+  $('#stress-read').innerHTML = `<span>${v.toFixed(2)}</span>`;
+  $('#stress-band').textContent = `${b} band, ${r}` + (i === D.stress.length - 1 ? '' : ` · ${monthName(d)}`);
+  $('.live-read .label').innerHTML = i === D.stress.length - 1 ? `<i class="pulse"></i>Latest reading · ${monthName(d)}` : `Reading · ${monthName(d)}`;
+}
+function drawStress() {
+  const box = $('#stress-chart'); if (!box) return;
+  const {svg, w, h} = svgFor(box);
+  const pts = D.stress, narrow = w < 560;
+  const m = {l: 28, r: narrow ? 12 : 60, t: 14, b: 26};
+  const iw = w - m.l - m.r, ih = h - m.t - m.b;
+  const x = i => m.l + i / (pts.length - 1) * iw, y = v => m.t + (1 - v / 100) * ih;
+  const ax = el('g', {class:'ax'}, svg);
+  el('rect', {x:m.l, y:y(66), width:iw, height:y(34)-y(66), fill:C.ink, opacity:.035}, svg);
+  [['Red', 100], ['Amber', 66], ['Green', 34]].forEach(([n, v]) => txt(svg, m.l + 8, y(v) + 15, n.toUpperCase(), {fill:C.ink4, 'font-size':10, 'letter-spacing':'.1em'}));
+  [0, 34, 66, 100].forEach(v => { el('line', {x1:m.l, x2:m.l+iw, y1:y(v), y2:y(v), 'stroke-dasharray': v % 100 ? '2 4' : ''}, ax); txt(ax, m.l - 8, y(v) + 4, v, {'text-anchor':'end'}); });
+  pts.forEach(([d], i) => { if (d.endsWith('-01') && +d.slice(0,4) % (narrow ? 2 : 1) === 0) txt(ax, x(i), h - 6, d.slice(0,4), {'text-anchor':'middle'}); });
+  let p = ''; pts.forEach(([, v], i) => p += (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1));
+  el('path', {d: p + `L${x(pts.length-1)},${y(0)}L${x(0)},${y(0)}Z`, fill:C.ink, 'fill-opacity':.06, class:'fade'}, svg);
+  const line = el('path', {d:p, fill:'none', stroke:C.ink, 'stroke-width':2, 'stroke-linejoin':'round', class:'draw'}, svg); setLen(line);
+  const peak = pts.reduce((b, q, i) => q[1] > pts[b][1] ? i : b, 0);
+  if (peak > -1) { const g = el('g', {class:'fade'}, svg); el('circle', {cx:x(peak), cy:y(pts[peak][1]), r:3.5, fill:C.paper, stroke:C.ink, 'stroke-width':1.5}, g);
+    txt(g, x(peak) + (narrow ? -8 : 0), y(pts[peak][1]) - 12, `Peak ${pts[peak][1].toFixed(1)}, ${MONTHS[+pts[peak][0].slice(5,7)-1]} ${pts[peak][0].slice(0,4)}`, {'text-anchor': narrow ? 'end' : 'middle', fill:C.ink, 'font-size':11}); }
+  const li = pts.length - 1, g = el('g', {class:'fade'}, svg);
+  const ring = el('circle', {cx:x(li), cy:y(pts[li][1]), r:6, fill:'none', stroke:C.red, 'stroke-width':1.5}, g);
+  if (!reduce) { el('animate', {attributeName:'r', values:'6;14;6', dur:'2.4s', repeatCount:'indefinite'}, ring); el('animate', {attributeName:'opacity', values:'1;0;1', dur:'2.4s', repeatCount:'indefinite'}, ring); }
+  el('circle', {cx:x(li), cy:y(pts[li][1]), r:4.5, fill:C.red}, g);
+  if (!narrow) txt(g, x(li) + 12, y(pts[li][1]) + 4, 'Now', {fill:C.redInk, 'font-size':11});
+  const cross = el('line', {y1:m.t, y2:m.t + ih, stroke:C.red, 'stroke-width':1, opacity:0}, svg);
+  const dot = el('circle', {r:4.5, fill:C.red, opacity:0}, svg);
+  const move = e => {
+    const r = box.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const i = Math.max(0, Math.min(li, Math.round((cx - m.l) / iw * li)));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(pts[i][1])); dot.setAttribute('opacity', 1);
+    setReading(i);
+  };
+  const leave = () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); setReading(li); };
+  box.onmousemove = move; box.ontouchmove = move; box.onmouseleave = leave; box.ontouchend = leave;
+}
+
+/* ---------- SupplyGuard: forecast error bars ---------- */
+function drawMAE() {
+  const box = $('#mae-chart'); if (!box) return;
+  const {svg, w, h} = svgFor(box);
+  const rows = D.mae, narrow = w < 520;
+  const m = {l: narrow ? 0 : 190, r: 70, t: 6, b: 26};
+  const iw = w - m.l - m.r, rowH = (h - m.t - m.b) / rows.length, max = .55;
+  const x = v => m.l + v / max * iw;
+  const ax = el('g', {class:'ax'}, svg);
+  [0, .1, .2, .3, .4, .5].forEach(v => { el('line', {x1:x(v), x2:x(v), y1:m.t, y2:h - m.b, 'stroke-dasharray': v ? '2 4' : ''}, ax); txt(ax, x(v), h - 6, v.toFixed(1), {'text-anchor':'middle'}); });
+  rows.forEach(([name, v], i) => {
+    const best = i === rows.length - 1, bh = Math.min(30, rowH * .46);
+    const cy = m.t + rowH * (i + .5) + (narrow ? 8 : 0);
+    const g = el('g', {class:'fade', style:`transition-delay:${.1 + i * .15}s`}, svg);
+    if (narrow) txt(g, 0, cy - bh/2 - 7, name, {fill: best ? C.redInk : C.ink2, 'font-size':12, 'font-weight': best ? 500 : 400});
+    else txt(g, m.l - 14, cy + 4, name, {'text-anchor':'end', fill: best ? C.redInk : C.ink2, 'font-size':12.5, 'font-weight': best ? 500 : 400});
+    const bar = el('rect', {x:m.l, y:cy - bh/2, width:0, height:bh, fill: best ? C.red : C.ink, class:'bar', style:`transition-delay:${.2 + i * .15}s`}, g);
+    bar.dataset.w = x(v) - m.l;
+    txt(g, x(v) + 10, cy + 5, v.toFixed(4), {fill: best ? C.redInk : C.ink, 'font-size':13, 'font-weight':500});
+  });
+  const y1 = m.t + rowH * 2.5 + (narrow ? 8 : 0), y2 = m.t + rowH * 3.5 + (narrow ? 8 : 0);
+  const g = el('g', {class:'fade', style:'transition-delay:1.1s'}, svg);
+  const bx = x(.4129) + 62;
+  if (bx < w - 4) { el('path', {d:`M${x(.4129)+56},${y1} H${bx} V${y2} H${x(.3815)+64}`, fill:'none', stroke:C.red, 'stroke-width':1.2}, g);
+    if (bx + 60 < w) txt(g, bx + 8, (y1 + y2) / 2 + 4, '−7.6%', {fill:C.redInk, 'font-size':12, 'font-weight':500}); }
+}
+function growMAE(box) { box.querySelectorAll('rect[data-w]').forEach(r => r.setAttribute('width', r.dataset.w)); }
+
+/* ---------- macro: points per indicator ---------- */
+function drawContrib() {
+  const box = $('#contrib-chart'); if (!box) return;
+  const rows = D.contrib.map(([n, v]) => [n, v, (D.contribBase.find(b => b[0] === n) || [n, null])[1]]).sort((a, b) => b[1] - a[1]);
+  const rowH = 36; box.style.height = (rows.length * rowH + 56) + 'px';
+  const {svg, w, h} = svgFor(box);
+  const narrow = w < 460;
+  const m = {l: narrow ? 96 : 112, r: narrow ? 46 : 104, t: 4, b: 44};
+  const iw = w - m.l - m.r, x = v => m.l + v / 25 * iw;
+  const ax = el('g', {class:'ax'}, svg);
+  [0, 5, 10, 15, 20, 25].forEach(v => { el('line', {x1:x(v), x2:x(v), y1:m.t, y2:h - m.b + 4, 'stroke-dasharray': v ? '2 4' : ''}, ax); txt(ax, x(v), h - m.b + 18, v, {'text-anchor':'middle'}); });
+  rows.forEach(([name, v, base], i) => {
+    const cy = m.t + i * rowH + rowH / 2, top = i === 0;
+    const g = el('g', {class:'fade', style:`transition-delay:${.1 + i * .1}s`}, svg);
+    txt(g, m.l - 12, cy + 4, name, {'text-anchor':'end', fill: top ? C.redInk : C.ink, 'font-size':12, 'font-weight': top ? 500 : 400});
+    el('rect', {x:m.l, y:cy - 9, width:Math.max(1, x(v) - m.l), height:18, fill: top ? C.red : C.ink}, g);
+    if (base != null) el('line', {x1:x(base), x2:x(base), y1:cy - 13, y2:cy + 13, stroke:C.ink, 'stroke-width':2, 'stroke-dasharray':'3 2'}, g);
+    txt(g, x(Math.max(v, base || 0)) + 9, cy + 4, v.toFixed(1), {fill:C.ink, 'font-size':12, 'font-weight':500});
+    if (base != null && !narrow) { const d = v - base; txt(g, w, cy + 4, `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(1)} since Mar`, {'text-anchor':'end', fill: d > .05 ? C.redInk : C.ink3, 'font-size':11}); }
+  });
+  const lg = el('g', {class:'fade', style:'transition-delay:.9s'}, svg);
+  el('line', {x1:m.l, x2:m.l + 14, y1:h - 6, y2:h - 6, stroke:C.ink, 'stroke-width':2, 'stroke-dasharray':'3 2'}, lg);
+  txt(lg, m.l + 20, h - 2, 'March 2026 level', {'font-size':11});
+}
+
+/* ---------- timeline ---------- */
+function drawTimeline() {
+  const box = $('#timeline'); if (!box) return;
+  const {svg, w, h} = svgFor(box);
+  const start = 2024 + 6/12, end = 2027, m = {l: 4, r: 8, t: 8, b: 24};
+  const iw = w - m.l - m.r, x = t => m.l + (t - start) / (end - start) * iw, T = (y, mo) => y + (mo - 1) / 12, narrow = w < 480;
+  const rows = [
+    {name:'BSc Computer Science, Covenant University', short:'Covenant University', a:start, b:T(2024,10), fade:true},
+    {name:'IT Intern, PwC Nigeria', short:'PwC Nigeria', a:T(2024,11), b:T(2025,3)},
+    {name:'NYSC: Data and IT, local government', short:'NYSC', a:T(2025,7), b:T(2026,5)},
+    {name:'BI Analyst, CredPal', short:'CredPal', a:T(2026,5), b:T(2026,12.3), now:true},
+  ];
+  const ax = el('g', {class:'ax'}, svg);
+  [2025, 2026].forEach(v => { el('line', {x1:x(v), x2:x(v), y1:m.t, y2:h - m.b, 'stroke-dasharray':'2 4'}, ax); txt(ax, x(v) + 4, h - 6, v); });
+  const grad = el('linearGradient', {id:'tlfade'}, el('defs', {}, svg));
+  el('stop', {offset:0, 'stop-color':C.ink, 'stop-opacity':0}, grad); el('stop', {offset:.7, 'stop-color':C.ink, 'stop-opacity':1}, grad);
+  const rowH = (h - m.t - m.b) / rows.length;
+  rows.forEach((r, i) => {
+    const cy = m.t + rowH * i + rowH * .64, g = el('g', {class:'fade', style:`transition-delay:${.15 + i * .2}s`}, svg);
+    el('rect', {x:x(r.a), y:cy - 6, width:Math.max(4, x(r.b) - x(r.a)), height:12, fill: r.now ? C.red : r.fade ? 'url(#tlfade)' : C.ink}, g);
+    if (r.now) { el('path', {d:`M${x(r.b)},${cy-9} l9,9 l-9,9 z`, fill:C.red}, g); txt(g, x(r.a) - 8, cy + 4, narrow ? r.short : r.name, {'text-anchor':'end', fill:C.redInk, 'font-size':12, 'font-weight':500}); }
+    else txt(g, Math.max(x(r.a), m.l), cy - 13, narrow ? r.short : r.name, {fill:C.ink, 'font-size':12});
+  });
+}
+
+/* ---------- Amazing Grace: every dot is ₦250K ---------- */
+const Dots = (() => {
+  const host = $('#dots'); if (!host) return null;
+  const cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
+  const PER = .25, WALK = .416;
+  const counts = D.revenue.map(v => Math.round(v / PER)), total = counts.reduce((a, b) => a + b, 0);
+  const walkIdx = new Set(); // spread walk-ins evenly so both views agree
+  for (let k = 0; k < total; k++) if (Math.floor((k + 1) * WALK) > Math.floor(k * WALK)) walkIdx.add(k);
+  let W, H, dpr, P = [], mode = 0, raf = null, started = false, geo = {};
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = host.clientWidth; H = host.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function targets() {
+    const T = [], lab = 22, base = H - lab;
+    const bw = W / 12, cols = Math.max(3, Math.min(6, Math.floor(bw * .78 / 5))), gap = Math.min(7, bw * .78 / cols);
+    const rowsNeeded = Math.ceil(Math.max(...counts) / cols), gy = Math.min(gap, (base - 26) / rowsNeeded), r = Math.max(1.3, Math.min(gap, gy) * .36);
+    geo = {bw, base, gy, cols, lab};
+    if (mode === 0) {
+      let k = 0;
+      counts.forEach((c, mo) => { const x0 = mo * bw + bw / 2 - (cols - 1) * gap / 2;
+        for (let j = 0; j < c; j++, k++) T.push({x: x0 + (j % cols) * gap, y: base - 4 - Math.floor(j / cols) * gy, red: mo === 10, r}); });
+    } else {
+      const walk = [...walkIdx].length, side = Math.ceil(Math.sqrt(total * (W / 2) / (base - 10) )), g2 = Math.min((W / 2 - 24) / side, (base - 10) / Math.ceil(total / side));
+      let a = 0, b = 0;
+      for (let k = 0; k < total; k++) {
+        const isW = walkIdx.has(k), n = isW ? a++ : b++, ox = isW ? 0 : W / 2 + 12;
+        T.push({x: ox + (n % side) * g2 + g2 / 2, y: base - 4 - Math.floor(n / side) * g2, red: isW, r: Math.max(1.3, g2 * .36)});
+      }
+      geo.walk = walk; geo.side = side; geo.g2 = g2;
+    }
+    return T;
+  }
+  function setTargets(kick) {
+    const T = targets();
+    T.forEach((t, i) => { const p = P[i] || (P[i] = {x: Math.random() * W, y: Math.random() * H * .6, vx: 0, vy: 0, d: Math.random() * 500});
+      Object.assign(p, {tx: t.x, ty: t.y, red: t.red, r: t.r}); if (kick) { p.vx += (Math.random() - .5) * 10; p.vy -= Math.random() * 10; } });
+    if (reduce || !started) P.forEach(p => { if (reduce) { p.x = p.tx; p.y = p.ty; } });
+  }
+  function labels() {
+    ctx.font = '11px "DM Mono", monospace'; ctx.textAlign = 'center';
+    if (mode === 0) MONTHS.forEach((m, i) => { ctx.fillStyle = i === 10 ? C.redInk : C.ink3; ctx.fillText(m[0], i * geo.bw + geo.bw / 2, H - 4); });
+    else { ctx.textAlign = 'left'; ctx.fillStyle = C.redInk; ctx.fillText('Walk-ins · 41.6%', 0, H - 4); ctx.fillStyle = C.ink3; ctx.fillText('Registered · 58.4%', W / 2 + 12, H - 4); }
+  }
+  let t0;
+  function frame(t) {
+    if (!t0) t0 = t;
+    ctx.clearRect(0, 0, W, H); let moving = false;
+    for (const p of P) {
+      if (t - t0 > p.d) { p.vx += (p.tx - p.x) * .014; p.vy += (p.ty - p.y) * .014; }
+      p.vx *= .84; p.vy *= .84; p.x += p.vx; p.y += p.vy;
+      if (Math.abs(p.vx) + Math.abs(p.vy) > .02 || Math.abs(p.tx - p.x) > .3) moving = true;
+      ctx.fillStyle = p.hl ? C.red : (mode === 0 ? (p.red ? C.red : C.ink) : (p.red ? C.red : C.ink));
+      ctx.globalAlpha = mode === 0 && !p.red && !p.hl ? .86 : 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1; labels();
+    raf = moving || t - t0 < 800 ? requestAnimationFrame(frame) : null;
+  }
+  const kick = () => { if (!raf) { t0 = null; raf = requestAnimationFrame(frame); } };
+  size(); setTargets(false);
+  // keep dots hidden until in view
+  ctx.clearRect(0, 0, W, H);
+  host.addEventListener('mousemove', e => {
+    if (mode !== 0) return;
+    const r = host.getBoundingClientRect(), mo = Math.floor((e.clientX - r.left) / geo.bw);
+    if (mo < 0 || mo > 11) return;
+    const v = D.revenue[mo];
+    showTip(e.clientX, e.clientY - 8, `${MONTHS[mo]} 2025 · <b>₦${v.toFixed(1)}M</b> · ${counts[mo]} dots · ${(v / D.revenue.reduce((a, b) => a + b, 0) * 100).toFixed(1)}%`);
+  });
+  host.addEventListener('mouseleave', hideTip);
+  return {
+    start() { started = true; if (reduce) { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); } kick(); },
+    set(m) { if (m === mode) return; mode = m; setTargets(true); kick(); },
+    repaint() { kick(); },
+    resize() { size(); setTargets(false); if (started) { P.forEach(p => { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }); kick(); } }
+  };
+})();
+$$('.toggle button').forEach(b => b.addEventListener('click', () => {
+  $$('.toggle button').forEach(x => x.classList.toggle('on', x === b));
+  const m = +b.dataset.mode; Dots && Dots.set(m);
+  $('#dots-claim').innerHTML = m ? '<b>of sales had no customer attached.</b> Walk-ins paid ₦82.6K a visit against ₦75.6K for registered customers.' : '<b>of the year\'s sales came in one month.</b> November carried the store.';
+  $('#retail .giant').innerHTML = m ? '42<sup>%</sup>' : '26<sup>%</sup>';
+  $('#dots-key').innerHTML = m ? '<span><i class="k-red"></i>Walk-in, no customer record</span><span><i class="k-ink"></i>Registered customer</span>' : '<span><i class="k-red"></i>November, ₦106M</span><span><i class="k-ink"></i>Every other month</span>';
+  $('#dots-cap').textContent = m ? 'The same dots, regrouped by who paid · each dot is ₦250K' : 'Monthly revenue, FY2025 · each dot is ₦250K of sales';
+}));
+
+/* ---------- counters ---------- */
+function countUp(n) {
+  const to = parseFloat(n.dataset.to), dec = +(n.dataset.dec || 0), suf = n.dataset.suf || '';
+  if (reduce) { n.textContent = to.toFixed(dec) + suf; return; }
+  const t0 = performance.now(), dur = 1500;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); n.textContent = (to * e).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- draw + in-view ---------- */
+const drawers = {'stress-chart':drawStress, 'mae-chart':drawMAE, 'contrib-chart':drawContrib, 'timeline':drawTimeline};
+const finish = b => { b.querySelectorAll('.draw').forEach(p => { p.style.transition = 'none'; p.style.strokeDashoffset = 0; }); if (b.id === 'mae-chart') { b.querySelectorAll('.bar').forEach(r => r.style.transition = 'none'); growMAE(b); } };
+Object.values(drawers).forEach(f => f());
+
+function setLive() {
+  const last = D.stress[D.stress.length - 1];
+  const total = D.contrib.reduce((a, c) => a + c[1], 0), fx = (D.contrib.find(c => c[0] === 'Exchange rate') || [0, 0])[1];
+  const vals = {month: monthName(last[0]), score: last[1].toFixed(2), fxshare: Math.round(fx / total * 100) + '%'};
+  $$('[data-live]').forEach(n => { const v = vals[n.dataset.live]; if (v) n.textContent = v; });
+  setReading(D.stress.length - 1);
+}
+setLive();
+fetch('https://raw.githubusercontent.com/Elijjjaaaahhhhh/nigeria-macro-tracker/main/data/processed/stress_index.csv', {cache:'no-store'})
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(csv => {
+    const lines = csv.trim().split(/\r?\n/), head = lines[0].split(','), col = k => head.findIndex(h => h.startsWith(k));
+    const iD = col('date'), iS = col('stress_score');
+    const names = [['Exchange rate','contrib_NGN'],['Inflation','contrib_Inflation'],['Policy rate','contrib_Monetary'],['Oil price','contrib_Brent'],['Reserves','contrib_External'],['Remittances','contrib_Remittance']];
+    const rows = lines.slice(1).map(l => l.split(',')).filter(c => c[iS] !== '' && !isNaN(+c[iS]) && c[iD] >= '2016-12');
+    if (rows.length < 24) return;
+    D.stress = rows.map(c => [c[iD].slice(0,7), +c[iS]]);
+    const lastRow = rows[rows.length - 1];
+    D.contrib = names.map(([n, k]) => [n, +lastRow[col(k)] || 0]);
+    setLive();
+    ['stress-chart', 'contrib-chart'].forEach(id => { drawers[id](); const b = document.getElementById(id); if (b.classList.contains('in')) finish(b); });
+  }).catch(() => {});
+
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const t = en.target; io.unobserve(t); t.classList.add('in');
+  if (t.id === 'mae-chart') requestAnimationFrame(() => growMAE(t));
+  if (t.id === 'dots') Dots && Dots.start();
+  if (t.dataset.to) countUp(t);
+}), {threshold: .2, rootMargin: '0px 0px -5% 0px'});
+$$('.chart, #dots, .mini, [data-to]').forEach(n => io.observe(n));
+
+let rw = innerWidth, rt;
+addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => {
+  Object.entries(drawers).forEach(([id, f]) => { f(); const b = document.getElementById(id); if (b && b.classList.contains('in')) finish(b); });
+  Dots && Dots.resize();
+}, 150); });
+
+/* ---------- nav highlight ---------- */
+const navs = Object.fromEntries($$('.top nav a').map(a => [a.getAttribute('href').slice(1), a]));
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { Object.values(navs).forEach(a => a.classList.remove('on')); navs[e.target.id]?.classList.add('on'); moveInd(navs[e.target.id]); } else if (e.target.id === 'now' && e.boundingClientRect.top > 0) { Object.values(navs).forEach(a => a.classList.remove('on')); moveInd(null); } }), {rootMargin:'-45% 0px -50% 0px'});
+['now', 'work', 'about', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) sio.observe(s); });
+
+/* ---------- lightbox ---------- */
+const lb = $('#lightbox');
+document.addEventListener('click', e => { const b = e.target.closest('.shot'); if (!b) return; $('#lb-img').src = b.dataset.full; $('#lb-img').alt = b.dataset.cap; $('#lb-cap').textContent = b.dataset.cap; lb.showModal(); });
+$('.lb-close').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+
+/* ---------- theme ---------- */
+const root = document.documentElement, tbtn = $('#theme');
+const setThemeLabel = () => tbtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+setThemeLabel();
+tbtn.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#111111' : '#F3F1EC');
+  setThemeLabel();
+  setTimeout(() => {
+    Object.assign(C, readC());
+    Object.entries(drawers).forEach(([id, f]) => { f(); const b = document.getElementById(id); if (b && b.classList.contains('in')) finish(b); });
+    setReading(D.stress.length - 1);
+    Dots && Dots.repaint();
+  }, 30);
+});
+
+/* ---------- top bar: clock, rotating ticker, sliding nav, progress, hide on scroll ---------- */
+const clock = $('#clock');
+const tickClock = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', {timeZone:'Africa/Lagos', hour:'2-digit', minute:'2-digit'}) + ' WAT'; };
+tickClock(); setInterval(tickClock, 20000);
+const reel = $('#tick-reel');
+if (reel && !reduce) { let k = 0; const n = reel.children.length; setInterval(() => { k = (k + 1) % n; reel.style.transform = `translateY(${-18 * k}px)`; }, 3800); }
+const nav = $('#nav'), ind = nav.querySelector('.nav-ind');
+function moveInd(a) {
+  if (!a) { ind.style.opacity = 0; return; }
+  ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+}
+const bar = $('#topbar'), prog = $('#progress');
+let lastY = scrollY, ticking = false;
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+  bar.classList.toggle('compact', y > 40);
+  bar.classList.toggle('hide', y > lastY && y > innerHeight * .9 && !lb.open);
+  lastY = y; ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+
+/* ---------- copy email ---------- */
+$('#copy-email').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('elichidera@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select the address to copy'; }
+  setTimeout(() => b.textContent = 'Copy', 2200);
+});
+})();
