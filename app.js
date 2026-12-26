@@ -219,7 +219,7 @@ function drawTimeline() {
   const rows = [
     {name:'BSc Computer Science, Covenant University', short:'Covenant University', a:start, b:T(2024,10), fade:true, c:C.teal},
     {name:'IT Intern, PwC Nigeria', short:'PwC Nigeria', a:T(2024,11), b:T(2025,3), c:C.ink2},
-    {name:'Data and IT Intern, Surulere LGA', short:'Surulere LGA', a:T(2025,7), b:T(2026,5), c:C.ink2},
+    {name:'NYSC: Data and IT, local government', short:'NYSC', a:T(2025,7), b:T(2026,5), c:C.ink2},
     {name:'BI Analyst, CredPal', short:'CredPal', a:T(2026,5), b:T(2026,12.3), now:true, c:C.signal},
   ];
   const ax = el('g', {class:'ax'}, svg);
