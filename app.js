@@ -302,7 +302,7 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (t.id === 'waffle') fillWaffle();
   if (t.classList.contains('count')) countUp(t);
   if (t.classList.contains('bars-mini')) miniBars(t);
-}), {threshold: .25});
+}), {threshold: .1, rootMargin: '0px 0px -5% 0px'});
 $$('.chart, #waffle, .count, .bars-mini, .reveal').forEach(n => io.observe(n));
 
 let rw = window.innerWidth, rt;

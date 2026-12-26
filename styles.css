@@ -1,8 +1,8 @@
 /* Chidera Ibeh portfolio. Concept: the page is a chart. Paper, ink, one signal colour. */
 :root{
   --paper:#E9EAEC; --paper-2:#D8DADE; --card:#F5F6F7;
-  --ink:#111214; --ink-2:#34373C; --ink-3:#6B6F77; --rule:#C2C5CB;
-  --signal:#FF4F00; --signal-soft:#FFC9B0;
+  --ink:#111214; --ink-2:#34373C; --ink-3:#5E626A; --rule:#C2C5CB;
+  --signal:#FF4F00; --signal-soft:#FFC9B0; --signal-ink:#B83800;
   --teal:#1F4E8C; --amber:#C98E12; --green:#5F7F45; --red:#B23A26;
   --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
   --body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -248,7 +248,7 @@ section{scroll-margin-top:70px}
 .lb-close{position:sticky;top:0;float:right;font-family:var(--mono);font-size:12px;background:var(--paper);color:var(--ink);border:0;padding:6px 10px;margin-bottom:8px;cursor:pointer}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:1}
 .reveal.in{opacity:1;transform:none}
 .hero .reveal:nth-child(2){transition-delay:.08s}
 .hero .reveal:nth-child(3){transition-delay:.2s}
@@ -287,7 +287,6 @@ section{scroll-margin-top:70px}
   .mnav{display:flex;gap:18px;font-size:15px;font-weight:500}
   .mnav a{text-decoration:none;color:var(--ink-2)}
   .mnav a:hover{color:var(--signal)}
-  .topbar-right .pill{display:none}
 }
 @media (max-width:420px){.mnav{gap:13px;font-size:14px}}
 .case-side .honest{font-size:14.5px;line-height:1.55}
@@ -314,3 +313,32 @@ h1,h2,h3,.facts b,.t-big,.cert-ms .code,.waffle-note b,.mark{font-family:var(--d
 .credpal-also{margin:18px 0 0;font-family:var(--mono);font-size:13px;line-height:1.7;color:#B9BCC2}
 .credpal-also b{color:var(--signal);font-weight:500;margin-right:10px;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
 .about-rule{border-left:2px solid var(--signal);padding-left:16px;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.45;color:var(--ink)}
+
+/* rework Dec 26 */
+.figlabel .accent,.tag,.section-head .sec-no,.contact .sec-no{color:var(--signal-ink)}
+.tag{border-color:var(--signal-ink)}
+.hero-actions{flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost::after{content:"↓"}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.proof{margin:18px 0 0;font-family:var(--mono);font-size:12.5px}
+.proof a{color:var(--ink-2);text-decoration-color:var(--signal);text-underline-offset:4px}
+.foot .updated{color:var(--ink-3)}
+@media (max-width:640px){
+  .shots .shot:nth-child(2){display:none}
+  .shots{grid-template-columns:1fr}
+  .pipe{display:flex;flex-wrap:wrap;gap:4px 10px}
+  .pipe li{padding:0!important;border:0!important}
+  .pipe li::before{display:none!important}
+  .pipe li:not(:last-child)::after{content:" →";color:var(--ink-3)}
+  .credpal-also{display:none}
+  .section-head{padding:64px 0 28px}
+  .topbar-right .pill{padding:5px 10px}
+}
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile{min-height:0;padding:16px 14px 18px}
+  .tile.lead{grid-column:1/-1}
+  .tile:not(.lead) .t-copy{display:none}
+  .tile .t-big{font-size:24px}
+}
