@@ -211,7 +211,7 @@
       <ul class="facts">
         <li><b>₦413M</b><span>FY2025 revenue modelled</span></li>
         <li><b>22</b><span>tables in a star schema</span></li>
-        <li><b>30+</b><span>DAX measures across 8 pages</span></li>
+        <li><b>5</b><span>report pages, each stating one finding</span></li>
       </ul>
     </header>
     <div class="fig-pair">
@@ -228,7 +228,7 @@
     <div class="case-cols">
       <div class="prose">
         <p>A thrift store in Lagos, a year of transactions, and a simple question: where does the money actually come from? I designed the SQL Server database, cleaned it in Power Query and built the model and report in Power BI, with separate views for the owner and for investors.</p>
-        <p>Two things stood out. November alone brought in about a quarter of the year, which makes planning and stock timing a real risk. And four in ten naira came from walk-ins with no customer record, which is the cheapest growth lever the business has. Two suppliers also fell below the reliability threshold.</p>
+        <p>In December 2026 I rebuilt the report from the raw data and checked every headline number against it. That caught two things: an earlier "sales periods cut revenue 34%" claim that counted closed Sundays as sale days (per open day the gap is about 2%), and 737 sales logged to an assistant after their leaving date.</p>
       </div>
       <aside class="case-side">
         <p class="side-label">How it's built</p>
@@ -239,9 +239,15 @@
         <a class="repo" href="https://github.com/Elijjjaaaahhhhh/amazing-grace-thrift-store-analytics" target="_blank" rel="noopener">See the model and every page <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <div class="shots one">
-        <button class="shot" data-full="assets/ag-seasonal.png" data-cap="Amazing Grace: seasonal and strategic insights page">
-          <img src="assets/ag-seasonal.png" alt="Power BI seasonal insights page" loading="lazy"><span>Seasonal insights</span>
+    <div class="shots">
+        <button class="shot" data-full="assets/ag-01-seasonality.png" data-cap="Amazing Grace: November brought in a quarter of the year">
+          <img src="assets/ag-01-seasonality.png" alt="Report page: monthly revenue with November highlighted, and revenue per open day by weekday" loading="lazy"><span>Seasonality</span>
+        </button>
+        <button class="shot" data-full="assets/ag-02-customers.png" data-cap="Amazing Grace: shoppers without a customer record pay 9% more per visit">
+          <img src="assets/ag-02-customers.png" alt="Report page: discount, customer type and payment mix" loading="lazy"><span>Customers</span>
+        </button>
+        <button class="shot" data-full="assets/ag-03-suppliers.png" data-cap="Amazing Grace: every supplier sends about the same share of bad stock">
+          <img src="assets/ag-03-suppliers.png" alt="Report page: unsellable stock and reliability by supplier" loading="lazy"><span>Suppliers</span>
         </button>
       </div>
   </article>
