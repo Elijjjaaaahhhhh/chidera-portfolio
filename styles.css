@@ -444,3 +444,4 @@ h3{font-size:clamp(30px,3.2vw,42px);line-height:1.08}
   .mnav{gap:14px;font-size:14px}
   .status{display:none}
 }
+.shot img{aspect-ratio:auto;object-fit:contain;object-position:center}
