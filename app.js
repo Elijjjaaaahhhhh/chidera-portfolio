@@ -203,7 +203,7 @@ function fillWaffle() {
   // fill bottom-up, column by column, like a chart filling
   const order = [];
   for (let r = 9; r >= 0; r--) for (let c = 0; c < 10; c++) order.push(r * 10 + c);
-  order.slice(0, 41).forEach((k, i) => setTimeout(() => cells[k].classList.add('on'), reduce ? 0 : i * 22));
+  order.slice(0, 42).forEach((k, i) => setTimeout(() => cells[k].classList.add('on'), reduce ? 0 : i * 22));
 }
 
 /* ---------- Fig 4: timeline ---------- */
