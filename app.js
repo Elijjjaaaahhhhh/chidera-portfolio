@@ -3,7 +3,7 @@
 const D = window.PORTFOLIO_DATA;
 const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const css = n => getComputedStyle(document.body || document.documentElement).getPropertyValue(n).trim();
 const readC = () => ({ink:css('--ink'), ink2:css('--ink-2'), ink3:css('--ink-3'), ink4:css('--ink-4'), rule:css('--rule'),
   paper:css('--paper'), paper2:css('--paper-2'), red:css('--red'), redInk:css('--red-ink')});
 const C = readC();
@@ -297,7 +297,7 @@ setThemeLabel();
 tbtn.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#111111' : '#F3F1EC');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#0B1024' : '#F4F6FB');
   setThemeLabel();
   setTimeout(() => {
     Object.assign(C, readC());
@@ -472,4 +472,76 @@ if (peek && matchMedia('(hover:hover)').matches) {
     r.addEventListener('mouseleave', () => { on = false; peek.classList.remove('show'); });
   });
 }
+
+/* ---------- home hook: noise that sorts itself into an answer ---------- */
+(() => {
+  const cv = document.getElementById('hook-dots'); if (!cv) return;
+  const ctx = cv.getContext('2d'), btn = $('#hook-btn'), word = $('#hook-w'), sub = $('#hook-s'), cap = $('#hook-c');
+  const REV = D.revenue, MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const pal = () => ['--v1','--v2','--v3','--v4','--v5','--v6'].map(css);
+  let W = 0, H = 0, dpr = 1, sorted = false, cols = [], P = [], mouse = {x:-999, y:-999}, raf = 0, idle = 0, touched = false, colours = pal();
+  REV.forEach((v, m) => { const n = Math.round(v / 0.25); for (let i = 0; i < n; i++) P.push({m, i, x:0, y:0, tx:0, ty:0, vx:0, vy:0, c:(Math.random() * 6) | 0, ph:Math.random() * 6.28}); });
+  const counts = REV.map(v => Math.round(v / 0.25));
+  function layout() {
+    const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const base = H - 26, cw = W / 12, max = Math.max(...counts);
+    const room = base - 58; let g = Math.sqrt((cw * .78) * room / max), per = 1;
+    for (; g > 2; g -= .1) { per = Math.max(1, Math.floor(cw * .78 / g)); if (Math.ceil(max / per) * g <= room) break; }
+    cols = counts.map((c, m) => ({x0: m * cw + (cw - per * g) / 2 + g / 2, per, g, base, cw}));
+    P.forEach(p => { const k = cols[p.m]; p.sx = k.x0 + (p.i % k.per) * k.g; p.sy = k.base - g / 2 - Math.floor(p.i / k.per) * k.g; p.r = Math.max(1.2, g * .36);
+      p.rx = 6 + Math.random() * (W - 12); p.ry = 6 + Math.random() * (H - 12); if (!p.x) { p.x = p.rx; p.y = p.ry; } });
+    target();
+  }
+  function target() { P.forEach(p => { p.tx = sorted ? p.sx : p.rx; p.ty = sorted ? p.sy : p.ry; }); }
+  function setState(s) {
+    sorted = s; target(); P.forEach(p => { p.vx += (Math.random() - .5) * 6; p.vy -= Math.random() * 6; });
+    if (s) { P.forEach(p => { p.rx = 6 + Math.random() * (W - 12); p.ry = 6 + Math.random() * (H - 12); });
+      word.textContent = 'an answer.'; sub.textContent = 'Same dots, sorted by month. November alone brought in ₦106M, a quarter of the year. Finding that, and making it this obvious, is the job.';
+      btn.textContent = 'Scramble it again'; cap.textContent = 'Amazing Grace sales by month, FY2025 · sample data'; }
+    else { word.textContent = 'noise.'; sub.textContent = '1,653 dots. Each one is ₦250K of sales from my Amazing Grace retail project, thrown down in no order at all. Run your cursor through it, then let me sort it.';
+      btn.textContent = 'Sort the data'; cap.textContent = ''; }
+    word.classList.remove('flip'); void word.offsetWidth; word.classList.add('flip');
+    kick();
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H); let moving = 0;
+    const ink = css('--ink-4'), hi = css('--v4'), hi2 = css('--red');
+    for (const p of P) {
+      let fx = (p.tx - p.x) * (sorted ? .075 : .02), fy = (p.ty - p.y) * (sorted ? .075 : .02);
+      if (!sorted) { fx += Math.cos(t / 900 + p.ph) * .06; fy += Math.sin(t / 1100 + p.ph) * .06; }
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 6400) { const d = Math.sqrt(d2) || 1, f = (80 - d) / 80 * (sorted ? 2.2 : 3.4); fx += dx / d * f; fy += dy / d * f; }
+      p.vx = (p.vx + fx) * .82; p.vy = (p.vy + fy) * .82; p.x += p.vx; p.y += p.vy;
+      if (Math.abs(p.vx) + Math.abs(p.vy) > .05) moving++;
+      ctx.fillStyle = sorted ? (p.m === 10 ? hi2 : ink) : colours[p.c];
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    if (sorted) { ctx.font = '500 11px "DM Mono", monospace'; ctx.textAlign = 'center';
+      cols.forEach((k, m) => { ctx.fillStyle = m === 10 ? css('--red-ink') : css('--ink-3'); ctx.fillText(MO[m], m * k.cw + k.cw / 2, H - 6); });
+      const k = cols[10], top = k.base - Math.ceil(counts[10] / k.per) * k.g; ctx.fillStyle = css('--ink'); ctx.font = '600 12px "DM Mono", monospace'; ctx.fillText('₦106M', 10 * k.cw + k.cw / 2, top - 8); }
+    if (moving > 3 || !sorted || mouse.x > -999) raf = requestAnimationFrame(frame); else raf = 0;
+  }
+  const kick = () => { if (!raf && !reduce) raf = requestAnimationFrame(frame); else if (reduce) { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); frame(0); } };
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; touched = true; kick(); });
+  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  cv.addEventListener('click', () => setState(!sorted));
+  btn.addEventListener('click', () => { touched = true; setState(!sorted); });
+  addEventListener('resize', () => { layout(); kick(); });
+  new MutationObserver(() => { colours = pal(); kick(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  layout(); if (reduce) { sorted = true; setState(true); } else kick();
+  idle = setTimeout(() => { if (!sorted && !touched) setState(true); }, 5200);
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; } else if (e.isIntersecting) kick(); })).observe(cv);
+})();
+
+/* ---------- a bit more life: reveals on scroll, each project in its own colour ---------- */
+(() => {
+  const PC = {'/work/supplyguard':'#00A896', '/work/macro-tracker':'#F23D5C', '/work/amazing-grace':'#FFB41F'};
+  document.querySelectorAll('a[href^="/work/"]').forEach(a => { const c = PC[a.getAttribute('href')]; if (c) a.style.setProperty('--pc', c); });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  const items = document.querySelectorAll('.sec-head, .rows li, .tile, .card, .fig, .role, .sk-group, .shot, .ms li, .edu-card, .hs, .hn-in, .pager');
+  const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); ob.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  items.forEach((n, i) => { const r = n.getBoundingClientRect(); if (r.top < innerHeight) { n.classList.add('shown'); return; } n.classList.add('reveal'); n.style.setProperty('--d', (i % 4) * 70 + 'ms'); ob.observe(n); });
+})();
 })();

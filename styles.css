@@ -1,26 +1,38 @@
-/* Chidera Ibeh portfolio · "Big Numbers" (Dec 2026)
+/* Chidera Ibeh portfolio · "Big Numbers", colour edition (Dec 2026)
    Swiss grid, huge numerals, one red. Archivo for display, Instrument Serif italic for the one soft word,
    Instrument Sans for reading, DM Mono for chart labels and captions. */
 :root{
-  --paper:#F3F1EC; --paper-2:#E9E6DF; --card:#FAF9F6;
-  --ink:#121212; --ink-2:#3A3A3A; --ink-3:#5C5A55; --ink-4:#8A8780; --rule:#D3CFC6; --grid:rgba(18,18,18,.055);
-  --red:#FF3B1F; --red-ink:#C92A12;
+  --paper:#F4F6FB; --paper-2:#E8ECF5; --card:#FBFCFE;
+  --ink:#0E1430; --ink-2:#2E3552; --ink-3:#545B78; --ink-4:#858BA3; --rule:#CDD3E2; --grid:rgba(14,20,48,.06);
+  --red:#3D5AFE; --red-ink:#2A43D8;
+  --v1:#3D5AFE; --v2:#00A896; --v3:#F23D5C; --v4:#FFB41F; --v5:#8B5CF6; --v6:#FF6FB5;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
+  --serif:var(--display);
   --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
-  --band:#121212; --band-ink:#FFFFFF; --band-2:#B9B5AC; --band-rule:#2E2E2E; --band-rule-2:#3A3A3A; --band-mute:#5C5A55;
+  --band:#0E1430; --band-ink:#FFFFFF; --band-2:#B7BDD3; --band-rule:#262D4D; --band-rule-2:#323A5E; --band-mute:#6C7392;
   --pad:clamp(20px,4vw,48px);
   --max:1320px;
   color-scheme:light;
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --paper:#111111; --paper-2:#1B1B1A; --card:#191918;
-  --ink:#F1EEE7; --ink-2:#D2CEC5; --ink-3:#A5A198; --ink-4:#7A7770; --rule:#302F2C; --grid:rgba(255,255,255,.05);
-  --red:#FF4A2E; --red-ink:#FF7358;
-  --band:#F3F1EC; --band-ink:#121212; --band-2:#4F4C47; --band-rule:#D3CFC6; --band-rule-2:#C4BFB5; --band-mute:#A8A399;
+  --paper:#0B1024; --paper-2:#141A33; --card:#11172E;
+  --ink:#EEF1FA; --ink-2:#CDD2E4; --ink-3:#9AA1BD; --ink-4:#6E7594; --rule:#252C4A; --grid:rgba(255,255,255,.05);
+  --band:#EEF1FA; --band-ink:#0E1430; --band-2:#4A5170; --band-rule:#CDD3E2; --band-rule-2:#BCC3D6; --band-mute:#7C83A0;
 }
+/* one colour per page, the curtain takes the colour of where you are going */
+body[data-page="/"],body[data-page="/contact"]{--red:#3D5AFE;--red-ink:#2A43D8}
+body[data-page="/work"]{--red:#8B5CF6;--red-ink:#6D3FE0}
+body[data-page="/work/supplyguard"]{--red:#00A896;--red-ink:#00796D}
+body[data-page="/work/macro-tracker"]{--red:#F23D5C;--red-ink:#C81F3F}
+body[data-page="/work/amazing-grace"]{--red:#FFB41F;--red-ink:#946200}
+body[data-page="/experience"]{--red:#00A896;--red-ink:#00796D}
+body[data-page="/about"]{--red:#FF6FB5;--red-ink:#C2307A}
+:root[data-theme=dark] body{--red-ink:color-mix(in oklab,var(--red) 62%,#fff)}
+html[data-tx=work] .tx{--c:#8B5CF6} html[data-tx=sg] .tx{--c:#00A896} html[data-tx=macro] .tx{--c:#F23D5C}
+html[data-tx=ag] .tx{--c:#FFB41F;color:#0E1430} html[data-tx=exp] .tx{--c:#00A896} html[data-tx=about] .tx{--c:#FF6FB5}
+html[data-tx=contact] .tx,html[data-tx=dflt] .tx{--c:#3D5AFE}
 body,.top,.shot,.ms a,.pipe li{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -32,7 +44,7 @@ img{max-width:100%;display:block}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:200}
 .skip:focus{left:8px}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--red);text-transform:none;letter-spacing:-.01em}
+em{font-family:var(--display);font-style:italic;font-weight:800;color:var(--red);text-transform:none;letter-spacing:-.01em}
 
 /* the visible 12-column grid */
 .grid-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;display:flex;justify-content:center}
@@ -677,3 +689,38 @@ html[data-tx=contact].arrived .tx{background:var(--c);animation:line-out .6s cub
   .hs-yrs{grid-area:y}.hs-mid{grid-area:m}.hs-go{grid-area:go;justify-self:start}
   .hs-name{flex-wrap:wrap;gap:8px}
 }
+
+/* ---------- home hook ---------- */
+.hook{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.5vw,56px);align-items:center;flex:1}
+.hook .hero h1,.hero .hook h1{font-size:clamp(56px,7.4vw,124px);line-height:.9}
+.hook h1 .line{display:block}
+.hook h1 em{display:inline-block;font-size:1em;color:var(--red)}
+.hook h1 em.flip{animation:flip .6s cubic-bezier(.2,.9,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(.35em) skewY(6deg)}to{opacity:1;transform:none}}
+.hook-sub{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--ink-2);max-width:44ch;margin:22px 0 26px;min-height:4.5em}
+.hook-btn{cursor:pointer;font:600 15px var(--body);display:inline-flex;align-items:center;gap:10px}
+.hook-btn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--v4);box-shadow:14px 0 0 var(--v2),28px 0 0 var(--v3);margin-right:30px}
+.hook-viz{position:relative;height:clamp(300px,52vh,520px);border-radius:14px;background:var(--card);border:1px solid var(--rule);overflow:hidden}
+.hook-viz canvas{position:absolute;inset:12px 14px 6px;width:calc(100% - 28px);height:calc(100% - 18px);cursor:crosshair;touch-action:pan-y}
+.hook-cap{position:absolute;left:16px;top:12px;margin:0;font:400 11.5px var(--mono);color:var(--ink-3)}
+.hero .numbers{margin-top:clamp(28px,5vh,48px)}
+@media (max-width:980px){.hook{grid-template-columns:1fr}.hook-viz{height:340px}.hook-sub{min-height:0}}
+@media (max-width:720px){.hero .hook h1{font-size:clamp(48px,14vw,72px)}.hook-viz{height:300px}}
+
+/* reveals (only when the script runs) */
+.js-reveal .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.js-reveal .reveal.shown{opacity:1;transform:none}
+/* each project wears its own colour */
+.row{--pc:var(--red)}
+.row::before{background:var(--pc)!important}
+.row:hover .r-num,.row:hover .r-no,.row:focus-visible .r-num{color:inherit}
+.row[href$="amazing-grace"]:hover,.row[href$="amazing-grace"]:focus-visible{color:#0E1430}
+.row[href$="amazing-grace"]:hover .r-name small{color:#3a3010}
+.card .c-img{position:relative}
+.card .c-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--pc,var(--red));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.card:hover .c-img::after{transform:scaleX(1)}
+.card:hover .c-num{color:var(--pc,var(--red))}
+.hs-chip:nth-child(6n+1)::before{background:var(--v1)}.hs-chip:nth-child(6n+2)::before{background:var(--v2)}.hs-chip:nth-child(6n+3)::before{background:var(--v3)}
+.hs-chip:nth-child(6n+4)::before{background:var(--v4)}.hs-chip:nth-child(6n+5)::before{background:var(--v5)}.hs-chip:nth-child(6n)::before{background:var(--v6)}
+@media (prefers-reduced-motion:reduce){.js-reveal .reveal{opacity:1;transform:none}}
+.hs-chip:nth-child(6n+4).on,.hs-chip:nth-child(6n+4):focus-visible{color:#0E1430}
