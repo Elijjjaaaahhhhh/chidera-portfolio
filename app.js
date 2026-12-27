@@ -5,7 +5,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const readC = () => ({ink:css('--ink'), ink2:css('--ink-2'), ink3:css('--ink-3'), ink4:css('--ink-4'), rule:css('--rule'),
-  paper:css('--paper'), paper2:css('--paper-2'), red:css('--red'), redInk:css('--red-ink')});
+  paper:css('--paper'), paper2:css('--paper-2'), red:css('--data'), redInk:css('--data-ink')});
 const C = readC();
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -28,8 +28,8 @@ function setReading(i) {
   const [d, v] = D.stress[i];
   const [b, r] = band(v);
   $('#stress-read').innerHTML = `<span>${v.toFixed(2)}</span>`;
-  $('#stress-band').textContent = `${b} band, ${r}` + (i === D.stress.length - 1 ? '' : ` · ${monthName(d)}`);
-  $('.live-read .label').innerHTML = i === D.stress.length - 1 ? `<i class="pulse"></i>Latest reading · ${monthName(d)}` : `Reading · ${monthName(d)}`;
+  $('#stress-band').textContent = `${b} band, ${r}` + (i === D.stress.length - 1 ? '' : `, ${monthName(d)}`);
+  $('.live-read .label').innerHTML = i === D.stress.length - 1 ? `Latest reading, ${monthName(d)}` : `Reading, ${monthName(d)}`;
 }
 function drawStress() {
   const box = $('#stress-chart'); if (!box) return;
@@ -40,7 +40,7 @@ function drawStress() {
   const x = i => m.l + i / (pts.length - 1) * iw, y = v => m.t + (1 - v / 100) * ih;
   const ax = el('g', {class:'ax'}, svg);
   el('rect', {x:m.l, y:y(66), width:iw, height:y(34)-y(66), fill:C.ink, opacity:.035}, svg);
-  [['Red', 100], ['Amber', 66], ['Green', 34]].forEach(([n, v]) => txt(svg, m.l + 8, y(v) + 15, n.toUpperCase(), {fill:C.ink4, 'font-size':10, 'letter-spacing':'.1em'}));
+  [['Red', 100], ['Amber', 66], ['Green', 34]].forEach(([n, v]) => txt(svg, m.l + 8, y(v) + 15, n, {fill:C.ink4, 'font-size':11}));
   [0, 34, 66, 100].forEach(v => { el('line', {x1:m.l, x2:m.l+iw, y1:y(v), y2:y(v), 'stroke-dasharray': v % 100 ? '2 4' : ''}, ax); txt(ax, m.l - 8, y(v) + 4, v, {'text-anchor':'end'}); });
   pts.forEach(([d], i) => { if (d.endsWith('-01') && +d.slice(0,4) % (narrow ? 2 : 1) === 0) txt(ax, x(i), h - 6, d.slice(0,4), {'text-anchor':'middle'}); });
   let p = ''; pts.forEach(([, v], i) => p += (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1));
@@ -182,9 +182,9 @@ const Dots = (() => {
     if (reduce || !started) P.forEach(p => { if (reduce) { p.x = p.tx; p.y = p.ty; } });
   }
   function labels() {
-    ctx.font = '11px "DM Mono", monospace'; ctx.textAlign = 'center';
+    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
     if (mode === 0) MONTHS.forEach((m, i) => { ctx.fillStyle = i === 10 ? C.redInk : C.ink3; ctx.fillText(m[0], i * geo.bw + geo.bw / 2, H - 4); });
-    else { ctx.textAlign = 'left'; ctx.fillStyle = C.redInk; ctx.fillText('Walk-ins · 41.6%', 0, H - 4); ctx.fillStyle = C.ink3; ctx.fillText('Registered · 58.4%', W / 2 + 12, H - 4); }
+    else { ctx.textAlign = 'left'; ctx.fillStyle = C.redInk; ctx.fillText('Walk-ins 41.6%', 0, H - 4); ctx.fillStyle = C.ink3; ctx.fillText('Registered 58.4%', W / 2 + 12, H - 4); }
   }
   let t0;
   function frame(t) {
@@ -226,7 +226,7 @@ $$('.toggle button').forEach(b => b.addEventListener('click', () => {
   $('#dots-claim').innerHTML = m ? '<b>of sales had no customer attached.</b> Walk-ins paid ₦82.6K a visit against ₦75.6K for registered customers.' : '<b>of the year\'s sales came in one month.</b> November carried the store.';
   $('#retail .giant').innerHTML = m ? '42<sup>%</sup>' : '26<sup>%</sup>';
   $('#dots-key').innerHTML = m ? '<span><i class="k-red"></i>Walk-in, no customer record</span><span><i class="k-ink"></i>Registered customer</span>' : '<span><i class="k-red"></i>November, ₦106M</span><span><i class="k-ink"></i>Every other month</span>';
-  $('#dots-cap').textContent = m ? 'The same dots, regrouped by who paid · each dot is ₦250K' : 'Monthly revenue, FY2025 · each dot is ₦250K of sales';
+  $('#dots-cap').textContent = m ? 'The same dots, grouped by who paid. Each dot is ₦250K.' : 'Monthly revenue in FY2025. Each dot is ₦250K of sales.';
 }));
 
 /* ---------- counters ---------- */
@@ -297,7 +297,7 @@ setThemeLabel();
 tbtn.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#111111' : '#F3F1EC');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme === 'dark' ? '#1B1A19' : '#FFFFFF');
   setThemeLabel();
   setTimeout(() => {
     Object.assign(C, readC());
